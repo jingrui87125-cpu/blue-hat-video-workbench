@@ -44,7 +44,7 @@ def start():
     from workbench import Workbench, APP_ID
     open_browser = "--headless" not in sys.argv
     if "--check" in sys.argv:
-        import numpy, PIL.Image, pocketsphinx, elevenlabs
+        import numpy, PIL.Image, pocketsphinx, red_skyler
         for exe in ("ffmpeg.exe", "ffprobe.exe", "melt.exe"):
             if not (shotcut / exe).is_file():
                 raise FileNotFoundError(exe)

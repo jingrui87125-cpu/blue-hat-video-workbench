@@ -2,7 +2,7 @@
 
 红帽 Torqlyncars 的 Windows 视频制作工具。上传一份需求表，确认首帧后开始制作，即可下载成片 MP4 和剪映草稿。红帽口播固定使用 ElevenLabs Skyler，成片全轨统一 1.20 倍速。
 
-**[下载 Windows 64 位安装程序](https://github.com/jingrui87125-cpu/blue-hat-video-workbench/releases/download/red-v2026.12.10.1/RedHat-Workbench-Win64-Setup.exe)** · [红帽版本记录与 SHA-256](https://github.com/jingrui87125-cpu/blue-hat-video-workbench/releases/tag/red-v2026.12.10.1)
+**[下载 Windows 64 位安装程序](https://github.com/jingrui87125-cpu/blue-hat-video-workbench/releases/download/red-v2026.12.10.2/RedHat-Workbench-Win64-Setup.exe)** · [红帽版本记录与 SHA-256](https://github.com/jingrui87125-cpu/blue-hat-video-workbench/releases/tag/red-v2026.12.10.2)
 
 ## 安装与第一次试跑
 

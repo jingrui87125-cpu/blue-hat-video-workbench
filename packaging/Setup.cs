@@ -9,6 +9,14 @@ using System.Threading;
 internal static class Setup
 {
     static string Quote(string value) { return "\"" + value + "\""; }
+    // The installer runs under .NET Framework. Use extended absolute paths for
+    // file I/O even when Win32 long paths are disabled on the user's machine.
+    static string FileSystemPath(string absolute)
+    {
+        if(absolute.StartsWith(@"\\?\",StringComparison.Ordinal)) return absolute;
+        if(absolute.StartsWith(@"\\",StringComparison.Ordinal)) return @"\\?\UNC\" + absolute.Substring(2);
+        return @"\\?\" + absolute;
+    }
     static string Option(string[] args, string name, string fallback)
     {
         int index = Array.IndexOf(args, name);
@@ -19,18 +27,18 @@ internal static class Setup
     static void Extract(string directory)
     {
         string prefix = Path.GetFullPath(directory).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
-        using(var archive = ZipFile.OpenRead(Assembly.GetExecutingAssembly().Location))
+        using(var archive = ZipFile.OpenRead(FileSystemPath(Assembly.GetExecutingAssembly().Location)))
         {
             foreach(var entry in archive.Entries)
             {
                 string destination = Path.GetFullPath(Path.Combine(directory,entry.FullName));
                 if (!destination.StartsWith(prefix,StringComparison.OrdinalIgnoreCase)) throw new InvalidDataException("Invalid archive path.");
-                Directory.CreateDirectory(Path.GetDirectoryName(destination));
-                entry.ExtractToFile(destination);
+                Directory.CreateDirectory(FileSystemPath(Path.GetDirectoryName(destination)));
+                entry.ExtractToFile(FileSystemPath(destination));
             }
         }
     }
-    static void Python(string version, string arguments)
+    static void Python(string version, string arguments, string stage)
     {
         var info = new ProcessStartInfo(Path.Combine(version,"python","python.exe"), arguments);
         info.WorkingDirectory = version;
@@ -40,7 +48,7 @@ internal static class Setup
         using(var process = Process.Start(info))
         {
             process.WaitForExit();
-            if(process.ExitCode != 0) throw new IOException("组件校验或安装失败，请检查网络后重新运行安装程序。");
+            if(process.ExitCode != 0) throw new IOException(stage + "失败（退出码 " + process.ExitCode + "）。具体原因见上方错误。重新运行安装程序时会复用已校验的下载文件。");
         }
     }
     static void Shortcut(string dir, string name, string file, string args, bool background)
@@ -69,6 +77,8 @@ internal static class Setup
         bool quiet = Array.IndexOf(args,"--quiet")>=0;
         try
         {
+            AppContext.SetSwitch("Switch.System.IO.UseLegacyPathHandling", false);
+            AppContext.SetSwitch("Switch.System.IO.BlockLongPaths", false);
             if(!Environment.Is64BitOperatingSystem) throw new PlatformNotSupportedException("需要 Windows x64。");
             Console.OutputEncoding = new UTF8Encoding(false);
             string local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
@@ -89,8 +99,8 @@ internal static class Setup
                     created = true;
                     Console.WriteLine("正在安装红帽视频工作台。首次安装将下载经过校验的组件，请保持网络连接。");
                     Extract(version);
-                    Python(version, Quote(Path.Combine(version,"packaging","provision.py"))+" "+Quote(cache));
-                    Python(version, Quote(Path.Combine(version,"packaging","launch.py"))+" --check");
+                    Python(version, Quote(Path.Combine(version,"packaging","provision.py"))+" "+Quote(cache), "安装运行组件");
+                    Python(version, Quote(Path.Combine(version,"packaging","launch.py"))+" --check", "工作台启动自检");
                     Activate(folder,version);
                     activated = true;
                     string start = Path.Combine(folder,"Start-RedHat.cmd");
@@ -107,7 +117,7 @@ internal static class Setup
                 } finally {
                     if(created && !activated && Directory.Exists(version) && Directory.GetParent(version).FullName.Equals(Path.GetFullPath(Path.Combine(folder,"versions")),StringComparison.OrdinalIgnoreCase))
                     {
-                        try { Directory.Delete(version,true); } catch(IOException) { } catch(UnauthorizedAccessException) { }
+                        try { Directory.Delete(FileSystemPath(version),true); } catch(IOException) { } catch(UnauthorizedAccessException) { }
                     }
                     mutex.ReleaseMutex();
                 }

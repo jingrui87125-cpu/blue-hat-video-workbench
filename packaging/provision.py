@@ -86,16 +86,30 @@ def fetch(item, cache):
             part.unlink(missing_ok=True)
 
 
+def filesystem_path(path):
+    """Use Unicode extended Win32 paths for installer I/O even with long paths disabled."""
+    if os.name != "nt":
+        return path
+    absolute = os.path.abspath(path)
+    if absolute.startswith("\\\\?\\"):
+        return Path(absolute)
+    if absolute.startswith("\\\\"):
+        return Path("\\\\?\\UNC\\" + absolute[2:])
+    return Path("\\\\?\\" + absolute)
+
+
 def safe_file(root, name):
-    if "\\" in name or ":" in name or PurePosixPath(name).is_absolute():
+    member = PurePosixPath(name)
+    if "\\" in name or ":" in name or member.is_absolute() or ".." in member.parts:
         raise ValueError("Invalid archive member")
     target = (root / name).resolve()
-    if not target.is_relative_to(root.resolve()):
+    if not target.is_relative_to(root):
         raise ValueError("Invalid archive path")
     return target
 
 
 def unpack_zip(archive, root, wheel=False):
+    root = filesystem_path(root).resolve()
     with zipfile.ZipFile(archive) as z:
         for entry in z.infolist():
             if entry.is_dir():
@@ -127,11 +141,14 @@ def install_shotcut(target, cache):
             if has_shotcut(candidate):
                 return candidate.resolve()
     dest = target / "shotcut-portable"
-    unpack_zip(fetch(LOCK["shotcut"], cache), dest)
-    return next(f.parent for f in dest.rglob("melt.exe") if has_shotcut(f.parent))
+    disk_dest = filesystem_path(dest)
+    unpack_zip(fetch(LOCK["shotcut"], cache), disk_dest)
+    renderer = next(f.parent for f in disk_dest.rglob("melt.exe") if has_shotcut(f.parent))
+    return dest / renderer.relative_to(disk_dest)
 
 
 def install(target, cache):
+    cache = filesystem_path(cache)
     wheels = LOCK["windows_wheels"]
     with ThreadPoolExecutor(max_workers=5) as executor:
         jobs = [executor.submit(fetch, wheel, cache / "wheels") for wheel in wheels]
