@@ -5,3 +5,4 @@
 首次离线预览：选择「蓝帽 · RevLMP」，上传 examples 中的 CSV，展开本期素材设置，将「原厂额定功率.webp」选为首镜主画面，关闭自动补图后点生成预览。视频生成服务须配置各自账号。个人角色可在本期设置中上传正面图及动作片，并选保存为默认形象。历史风格库可按分类批量导入。
 
 Roboto Black、Roboto Condensed Black 按 Apache 2.0 使用。Poppins 字体适用 SIL OFL 1.1，许可证见 licenses。剪映草稿模板源自 pyJianYingDraft，相关版权与 Apache 2.0 文本见 assets/jianying。
+从旧工作台迁移蓝帽参考库：在本目录执行 python import_blue_refs.py "旧工作台目录/assets/blue_style_refs/catalog.json"。导入的参考图与分类存放在本机项目库；重复运行会跳过已导入的项目。可用 --projects 指定自己的项目库。

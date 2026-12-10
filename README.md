@@ -8,7 +8,7 @@ Windows 本地视频制作工具。设计师选择蓝帽 RevLMP 预设，上传�
 
 1. 双击安装程序。首次安装需要联网下载 Python 依赖与英语配音模型。电脑已有兼容的 Shotcut 时会复用，否则安装程序会下载渲染组件。软件下载后会逐项校验。
 2. 从桌面打开「蓝帽视频工作台」。在本机浏览器中选择「蓝帽 · RevLMP」，上传一份需求表。
-3. 第一次可用随包示例。上传[示例需求表](workbench/examples/蓝帽离线首帧.csv)，在本期素材设置中选择[原厂功率图片](workbench/examples/原厂额定功率.webp)作为首镜主画面，关闭自动补图并生成首帧预览。这一步可以离线完成。
+3. 第一次可下载并解压[首帧试跑素材包](https://github.com/jingrui87125-cpu/blue-hat-video-workbench/releases/latest/download/BlueHat-First-Preview.zip)。上传[示例需求表](workbench/examples/蓝帽离线首帧.csv)，在本期素材设置中选择[原厂功率图片](workbench/examples/原厂额定功率.webp)作为首镜主画面，关闭自动补图并生成首帧预览。这一步可以离线完成。
 4. 使用自己的资料时，可上传车型图片、英文口播或人物动作。核对首帧的车型、角色和文字后开始制作。完成后，从项目中取回 MP4 或剪映草稿。
 
 云端出图、即梦动作、导演审片按所选服务的账户和套餐运行。Windows 开始菜单中的「配置蓝帽制作密钥」可保存本机用户的 Toookens 和导演凭据。制作数据默认保存在用户文档下的 `BlueHatWorkbench`。

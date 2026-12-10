@@ -80,14 +80,19 @@ internal static class Setup
                 bool held;
                 try { held=mutex.WaitOne(0); } catch(AbandonedMutexException) { held=true; }
                 if(!held) throw new IOException("另一项蓝帽安装任务正在运行。");
+                bool activated = false;
+                bool created = false;
                 try
                 {
+                    if(Directory.Exists(version)) throw new IOException("安装目录已经存在。");
                     Directory.CreateDirectory(version);
+                    created = true;
                     Console.WriteLine("正在安装蓝帽视频工作台。首次安装将下载经过校验的组件，请保持网络连接。");
                     Extract(version);
                     Python(version, Quote(Path.Combine(version,"packaging","provision.py"))+" "+Quote(cache));
                     Python(version, Quote(Path.Combine(version,"packaging","launch.py"))+" --check");
                     Activate(folder,version);
+                    activated = true;
                     string start = Path.Combine(folder,"Start-BlueHat.cmd");
                     if(!quiet)
                     {
@@ -99,7 +104,13 @@ internal static class Setup
                         Process.Start(new ProcessStartInfo(Path.Combine(desktop,"蓝帽视频工作台.lnk")){UseShellExecute=true});
                     }
                     Console.WriteLine("蓝帽工作台已安装。");
-                } finally { mutex.ReleaseMutex(); }
+                } finally {
+                    if(created && !activated && Directory.Exists(version) && Directory.GetParent(version).FullName.Equals(Path.GetFullPath(Path.Combine(folder,"versions")),StringComparison.OrdinalIgnoreCase))
+                    {
+                        try { Directory.Delete(version,true); } catch(IOException) { } catch(UnauthorizedAccessException) { }
+                    }
+                    mutex.ReleaseMutex();
+                }
             }
             return 0;
         }
