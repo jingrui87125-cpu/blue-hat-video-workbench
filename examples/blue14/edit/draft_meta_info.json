@@ -1,0 +1,1129 @@
+{
+  "cloud_package_completed_time": "",
+  "draft_cloud_capcut_purchase_info": "",
+  "draft_cloud_last_action_download": false,
+  "draft_cloud_materials": [],
+  "draft_cloud_purchase_info": "",
+  "draft_cloud_template_id": "",
+  "draft_cloud_tutorial_info": "",
+  "draft_cloud_videocut_purchase_info": "",
+  "draft_cover": "draft_cover.jpg",
+  "draft_deeplink_url": "",
+  "draft_enterprise_info": {
+    "draft_enterprise_extra": "",
+    "draft_enterprise_id": "",
+    "draft_enterprise_name": "",
+    "enterprise_material": []
+  },
+  "draft_fold_path": "__WORKBENCH_DRAFT_ROOT__",
+  "draft_id": "689F47DA-FD8E-4CDE-90F4-3F501B2857FF",
+  "draft_is_ai_packaging_used": false,
+  "draft_is_ai_shorts": false,
+  "draft_is_ai_translate": false,
+  "draft_is_article_video_draft": false,
+  "draft_is_from_deeplink": "false",
+  "draft_is_invisible": false,
+  "draft_materials": [
+    {
+      "type": 0,
+      "value": [
+        {
+          "id": "4d20b67c-3109-461d-9fbc-a0d9abbb6f88",
+          "type": 0,
+          "metetype": "video",
+          "extra_info": "00 picture.mp4",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/00 picture.mp4",
+          "width": 1080,
+          "height": 1920,
+          "duration": 89300000,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380210,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 89300000
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "e9624da7-76a3-4979-84a5-db257373df41",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "001 James · 已提速至1.20倍的原旁白.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/001 James · 已提速至1.20倍的原旁白.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 89300000,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380211,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 89300000
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "622a6b8f-cab7-4930-b1ea-9faffde1d1e5",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "002 上屏 · 3.0L V6.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/002 上屏 · 3.0L V6.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 225000,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380212,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 225000
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "d7134c2d-3270-45be-aacc-e04e5be0a6c7",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "003 上屏 · CLIO V6 _ PHASE 2.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/003 上屏 · CLIO V6 _ PHASE 2.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 225000,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380213,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 225000
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "49b8edb2-1ecd-402a-b713-85742223cb42",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "004 上屏 · CLIO V6 TROPHY.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/004 上屏 · CLIO V6 TROPHY.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 391667,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380214,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 391667
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "62fde9c7-5302-4125-b738-157e62d40ff0",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "005 上屏 · RENAULT 5 TURBO.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/005 上屏 · RENAULT 5 TURBO.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 425000,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380215,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 425000
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "4be165bc-2c68-492e-8275-de4b1fef37bb",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "006 上屏 · AHEAD OF THE REAR AXLE.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/006 上屏 · AHEAD OF THE REAR AXLE.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 458333,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380216,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 458333
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "e2a25945-c14c-4879-b191-fd7dd092cc9d",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "007 上屏 · ≈ 20 CM WIDER.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/007 上屏 · ≈ 20 CM WIDER.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 358333,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380217,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 358333
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "e0b08017-d98a-4844-be15-d30f3cd750c0",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "008 上屏 · vs STANDARD CLIO.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/008 上屏 · vs STANDARD CLIO.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 458333,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380218,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 458333
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "fc4095f8-b335-4033-a6cd-f1ea3a032e9a",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "009 上屏 · SIDE INTAKE.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/009 上屏 · SIDE INTAKE.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 325000,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380219,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 325000
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "71fd27eb-00ad-4d70-a0c1-547ada80acc8",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "010 上屏 · DYNO DEMO _ PONTIAC G8.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/010 上屏 · DYNO DEMO _ PONTIAC G8.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 291667,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380220,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 291667
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "fe43af54-9892-4830-93da-484af66e2f22",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "011 上屏 · @ 7,150 RPM.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/011 上屏 · @ 7,150 RPM.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 325000,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380221,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 325000
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "fd074683-daf8-423c-98e3-095fb5e3d619",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "012 上屏 · 2 SEATS.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/012 上屏 · 2 SEATS.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 225000,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380222,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 225000
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "3aea6049-0e0b-4543-bf89-8dd4e7af66c8",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "013 上屏 · 67 L UP FRONT.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/013 上屏 · 67 L UP FRONT.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 358333,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380223,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 358333
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "fdbe3500-f591-48ee-9269-3286e29d40f8",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "014 上屏 · LONGER WHEELBASE.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/014 上屏 · LONGER WHEELBASE.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 458333,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380224,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 458333
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "bdc07892-415c-41e7-aa3e-79f035fe1f38",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "015 上屏 · WIDER FRONT TRACK.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/015 上屏 · WIDER FRONT TRACK.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 458333,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380225,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 458333
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "747c6fd9-2808-4c49-b996-f8dd21196013",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "016 上屏 · 0–100 KM_H.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/016 上屏 · 0–100 KM_H.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 291667,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380226,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 291667
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "05e4ce25-53af-4cfb-b85b-4fedc436f729",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "017 上屏 · 5.8 S.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/017 上屏 · 5.8 S.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 158333,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380227,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 158333
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "e77eae5f-7cda-4302-be0d-89d071ed6a72",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "018 上屏 · ONBOARD _ CLIO 2.0 RALLY.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/018 上屏 · ONBOARD _ CLIO 2.0 RALLY.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 391667,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380228,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 391667
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "4877d0e8-ae2a-4325-92cb-aa7f4da53fde",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "019 上屏 · REAR SEATS OR A V6_.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/019 上屏 · REAR SEATS OR A V6_.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 458333,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380229,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 458333
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "9ebf8e06-3ce1-4299-9440-d42aaeb06b61",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "030 跳上画面.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/030 跳上画面.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 280000,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380230,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 280000
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "94cd523c-2da0-490c-8cb1-4ec7b8aaedf8",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "020 镜头入画 · identity.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/020 镜头入画 · identity.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 266667,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380231,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 266667
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "e1ea22e8-a112-4fa0-a9b5-d76a6a6ad378",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "021 镜头入画 · trophy.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/021 镜头入画 · trophy.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 200000,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380232,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 200000
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "5980a597-95b4-49a7-ab32-c7e3872908e4",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "022 镜头入画 · ancestor.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/022 镜头入画 · ancestor.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 200000,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380233,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 200000
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "58dfc0bf-cd2c-4ab8-875b-3d2d0c448045",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "023 镜头入画 · real_rebuild.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/023 镜头入画 · real_rebuild.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 233333,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380234,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 233333
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "07d31857-8816-440d-b6cb-8288c5f40a77",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "024 镜头入画 · cutaway.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/024 镜头入画 · cutaway.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 233333,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380235,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 233333
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "b62b118f-4a44-4a42-9134-9046024f0d68",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "025 镜头入画 · width.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/025 镜头入画 · width.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 200000,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380236,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 200000
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "0bfc824d-bd93-4ecd-ac5f-4e6bf603f650",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "026 镜头入画 · intake.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/026 镜头入画 · intake.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 233333,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380237,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 233333
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "b6b74ab0-a331-42ab-91cd-b4c61880d642",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "037 捂耳 · 衣袖.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/037 捂耳 · 衣袖.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 170000,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380238,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 170000
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "6bf32ffb-468a-457a-957b-a4791b875069",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "027 镜头入画 · frunk.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/027 镜头入画 · frunk.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 233333,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380239,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 233333
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "cee2037d-0a3c-460a-841c-ccda1df4d57a",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "028 镜头入画 · gearshift.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/028 镜头入画 · gearshift.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 200000,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380240,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 200000
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "f0394fc9-4ee4-488e-8365-e9e72c522681",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "029 镜头入画 · behind.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/029 镜头入画 · behind.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 200000,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380241,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 200000
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "b63fc7c3-3eb0-4c11-b23a-ccafe487446d",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "041 扶帽 · 风声.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/041 扶帽 · 风声.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 360000,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380242,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 360000
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "5dd52f2b-2bf8-4138-8600-cfbee96a27f5",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "031 鞋底落地.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/031 鞋底落地.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 270000,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380243,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 270000
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "c1c0c66b-4e4d-4481-8021-0f34f60c823f",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "032 后排滑走 · 导轨.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/032 后排滑走 · 导轨.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 550000,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380244,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 550000
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "e7cd14a1-d5a5-406a-b424-be710a9c23a0",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "033 一屁股坐空.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/033 一屁股坐空.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 290000,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380245,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 290000
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "0cbe1ee8-6d38-4422-9da2-c03f2b53069c",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "034 原厂印章落下.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/034 原厂印章落下.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 300000,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380246,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 300000
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "5c58c693-03b5-47b8-9f16-9be5e5974c44",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "035 后驱卡弹入.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/035 后驱卡弹入.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 210000,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380247,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 210000
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "66a44855-93cc-402a-9448-f8db73da12b2",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "036 原厂数字牌锁定.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/036 原厂数字牌锁定.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 200000,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380248,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 200000
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "1664422d-e9a4-4294-98bd-dbc791853a9d",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "038 箱轮开始滚动.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/038 箱轮开始滚动.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 1650000,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380249,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 1650000
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "aa0e9cba-a2dd-4ad7-9da0-90f978dbc457",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "039 行李箱顶住.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/039 行李箱顶住.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 240000,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380250,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 240000
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "3f285810-aa15-4841-9b1c-d06e352dc9b8",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "040 箱轮倒退.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/040 箱轮倒退.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 820000,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380251,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 820000
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "80af3ddb-2db0-4dc3-a240-5e9bc8724255",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "042 入挡.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/042 入挡.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 160000,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380252,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 160000
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "56ee022a-fb04-4d1b-a48a-3fae68e23688",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "043 座椅回场.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/043 座椅回场.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 560000,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380253,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 560000
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "32ab3a6f-752a-4041-b35b-eb31cf6a4e76",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "044 座椅滑轨卡扣.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/044 座椅滑轨卡扣.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 240000,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380254,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 240000
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        },
+        {
+          "id": "e09b44a1-d8f9-4a89-8d7f-86a6e93630a1",
+          "type": 0,
+          "metetype": "music",
+          "extra_info": "045 现场同期低频 · Pontiac 马力机.wav",
+          "file_Path": "__WORKBENCH_DRAFT_ROOT__/Resources/045 现场同期低频 · Pontiac 马力机.wav",
+          "width": 0,
+          "height": 0,
+          "duration": 2966667,
+          "create_time": 1796725263,
+          "import_time": 1796725263,
+          "import_time_ms": 1796725263380255,
+          "item_source": 1,
+          "md5": "",
+          "roughcut_time_range": {
+            "start": 0,
+            "duration": 2966667
+          },
+          "sub_time_range": {
+            "start": -1,
+            "duration": -1
+          }
+        }
+      ]
+    },
+    {
+      "type": 1,
+      "value": []
+    },
+    {
+      "type": 2,
+      "value": []
+    },
+    {
+      "type": 3,
+      "value": []
+    },
+    {
+      "type": 6,
+      "value": []
+    },
+    {
+      "type": 7,
+      "value": []
+    },
+    {
+      "type": 8,
+      "value": []
+    }
+  ],
+  "draft_materials_copied_info": [],
+  "draft_name": "蓝帽第14期 后座让给V6 剪映精调",
+  "draft_new_version": "",
+  "draft_removable_storage_device": "",
+  "draft_root_path": "",
+  "draft_segment_extra_info": [],
+  "draft_type": "",
+  "tm_draft_cloud_completed": "",
+  "tm_draft_cloud_modified": 0,
+  "tm_draft_removed": 0,
+  "tm_duration": 89300000,
+  "tm_draft_create": 1796725263380210,
+  "tm_draft_modified": 1796725263380210,
+  "draft_timeline_materials_size": 52352046
+}

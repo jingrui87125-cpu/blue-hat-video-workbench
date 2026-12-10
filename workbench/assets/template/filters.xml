@@ -1,0 +1,127 @@
+<?xml version='1.0' encoding='utf-8'?>
+<template>
+  <explain>
+    <filter>
+      <property name="version">0.5</property>
+      <property name="mlt_service">frei0r.bluescreen0r</property>
+      <property name="0">#00c500</property>
+      <property name="1">0.26</property>
+      <property name="threads">0</property>
+    </filter>
+    <filter>
+      <property name="version">0.3</property>
+      <property name="mlt_service">frei0r.saturat0r</property>
+      <property name="0">0.135345</property>
+      <property name="threads">0</property>
+    </filter>
+    <filter>
+      <property name="lift_r">-0.014713</property>
+      <property name="lift_g">-0.014713</property>
+      <property name="lift_b">-0.014713</property>
+      <property name="gamma_r">0.981131</property>
+      <property name="gamma_g">0.981131</property>
+      <property name="gamma_b">0.981131</property>
+      <property name="gain_r">1.04</property>
+      <property name="gain_g">1.04</property>
+      <property name="gain_b">1.04</property>
+      <property name="mlt_service">lift_gamma_gain</property>
+      <property name="shotcut:filter">contrast</property>
+    </filter>
+    <filter>
+      <property name="background">colour:0</property>
+      <property name="mlt_service">affine</property>
+      <property name="shotcut:filter">affineSizePosition</property>
+      <property name="transition.fill">1</property>
+      <property name="transition.distort">1</property>
+      <property name="transition.valign">middle</property>
+      <property name="transition.halign">center</property>
+      <property name="transition.rect">213.982 891.640 652.037 1135.027 1</property>
+      <property name="transition.threads">0</property>
+    </filter>
+  </explain>
+  <react>
+    <filter>
+      <property name="version">0.5</property>
+      <property name="mlt_service">frei0r.bluescreen0r</property>
+      <property name="0">#00c500</property>
+      <property name="1">0.26</property>
+      <property name="threads">0</property>
+    </filter>
+    <filter>
+      <property name="version">0.3</property>
+      <property name="mlt_service">frei0r.saturat0r</property>
+      <property name="0">0.135345</property>
+      <property name="threads">0</property>
+    </filter>
+    <filter>
+      <property name="lift_r">-0.014713</property>
+      <property name="lift_g">-0.014713</property>
+      <property name="lift_b">-0.014713</property>
+      <property name="gamma_r">0.981131</property>
+      <property name="gamma_g">0.981131</property>
+      <property name="gamma_b">0.981131</property>
+      <property name="gain_r">1.04</property>
+      <property name="gain_g">1.04</property>
+      <property name="gain_b">1.04</property>
+      <property name="mlt_service">lift_gamma_gain</property>
+      <property name="shotcut:filter">contrast</property>
+    </filter>
+    <filter>
+      <property name="background">colour:0</property>
+      <property name="mlt_service">affine</property>
+      <property name="shotcut:filter">affineSizePosition</property>
+      <property name="transition.fill">1</property>
+      <property name="transition.distort">1</property>
+      <property name="transition.valign">middle</property>
+      <property name="transition.halign">center</property>
+      <property name="transition.rect">223.353 910.669 626.400 1090.400 1</property>
+      <property name="transition.threads">0</property>
+    </filter>
+  </react>
+  <background>
+    <filter>
+      <property name="background">colour:0</property>
+      <property name="mlt_service">affine</property>
+      <property name="shotcut:filter">affineSizePosition</property>
+      <property name="transition.fill">1</property>
+      <property name="transition.distort">1</property>
+      <property name="transition.valign">middle</property>
+      <property name="transition.halign">center</property>
+      <property name="transition.rect">-108.840 -924.235 2136.869 3798.878 1</property>
+      <property name="transition.threads">0</property>
+    </filter>
+  </background>
+  <subtitle>
+    <filter>
+      <property name="argument">IF</property>
+      <property name="geometry">0 -41 1080 1920 1</property>
+      <property name="family">Roboto Condensed</property>
+      <property name="size">96</property>
+      <property name="weight">900</property>
+      <property name="style">normal</property>
+      <property name="fgcolour">#fffdfcfb</property>
+      <property name="bgcolour">#00000000</property>
+      <property name="olcolour">#ff000000</property>
+      <property name="pad">0</property>
+      <property name="halign">center</property>
+      <property name="valign">middle</property>
+      <property name="outline">15</property>
+      <property name="underline">0</property>
+      <property name="strikethrough">0</property>
+      <property name="opacity">1</property>
+      <property name="mlt_service">dynamictext</property>
+      <property name="shotcut:filter">dynamicText</property>
+      <property name="shotcut:pointSize">72</property>
+      <property name="shotcut:usePointSize">1</property>
+    </filter>
+    <filter>
+      <property name="background">colour:0</property>
+      <property name="mlt_service">affine</property>
+      <property name="shotcut:filter">affineSizePosition</property>
+      <property name="transition.rect">-72.900 0.000 1225.800 1920.000 1</property>
+      <property name="transition.fill">1</property>
+      <property name="transition.distort">1</property>
+      <property name="transition.threads">0</property>
+    </filter>
+  </subtitle>
+</template>

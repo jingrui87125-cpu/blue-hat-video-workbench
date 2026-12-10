@@ -1,0 +1,113 @@
+using System;
+using System.Diagnostics;
+using System.IO;
+using System.IO.Compression;
+using System.Reflection;
+using System.Text;
+using System.Threading;
+
+internal static class Setup
+{
+    static string Quote(string value) { return "\"" + value + "\""; }
+    static string Option(string[] args, string name, string fallback)
+    {
+        int index = Array.IndexOf(args, name);
+        if (index < 0) return fallback;
+        if (index + 1 >= args.Length) throw new ArgumentException(name + " needs a path");
+        return Path.GetFullPath(args[index + 1]);
+    }
+    static void Extract(string directory)
+    {
+        string prefix = Path.GetFullPath(directory).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+        using(var archive = ZipFile.OpenRead(Assembly.GetExecutingAssembly().Location))
+        {
+            foreach(var entry in archive.Entries)
+            {
+                string destination = Path.GetFullPath(Path.Combine(directory,entry.FullName));
+                if (!destination.StartsWith(prefix,StringComparison.OrdinalIgnoreCase)) throw new InvalidDataException("Invalid archive path.");
+                Directory.CreateDirectory(Path.GetDirectoryName(destination));
+                entry.ExtractToFile(destination);
+            }
+        }
+    }
+    static void Python(string version, string arguments)
+    {
+        var info = new ProcessStartInfo(Path.Combine(version,"python","python.exe"), arguments);
+        info.WorkingDirectory = version;
+        info.UseShellExecute = false;
+        info.EnvironmentVariables["PYTHONUTF8"] = "1";
+        info.EnvironmentVariables["PYTHONDONTWRITEBYTECODE"] = "1";
+        using(var process = Process.Start(info))
+        {
+            process.WaitForExit();
+            if(process.ExitCode != 0) throw new IOException("组件校验或安装失败，请检查网络后重新运行安装程序。");
+        }
+    }
+    static void Shortcut(string dir, string name, string file, string args, bool background)
+    {
+        Directory.CreateDirectory(dir);
+        dynamic shell = Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"));
+        dynamic link = shell.CreateShortcut(Path.Combine(dir, name+".lnk"));
+        link.TargetPath = Environment.GetEnvironmentVariable("ComSpec");
+        link.Arguments = "/d /c \"" + Quote(file) + " " + args + "\"";
+        link.WorkingDirectory = Path.GetDirectoryName(file);
+        link.WindowStyle = background ? 7 : 1;
+        link.Save();
+    }
+    static void Activate(string folder, string version)
+    {
+        string start = Path.Combine(folder,"Start-BlueHat.cmd");
+        string temp = Path.Combine(folder,Guid.NewGuid().ToString("N")+".cmd");
+        // Use only ASCII inside batch files. %~dp0 expands to the actual install directory.
+        string relative = @"versions\" + Path.GetFileName(version);
+        File.WriteAllText(temp, "@echo off\r\nsetlocal\r\nset PYTHONUTF8=1\r\nset PYTHONDONTWRITEBYTECODE=1\r\n\"" +
+            "%~dp0"+relative+"\\python\\python.exe\" \"%~dp0"+relative+"\\packaging\\launch.py\" %*\r\nexit /b %errorlevel%\r\n",Encoding.ASCII);
+        if(File.Exists(start)) File.Replace(temp,start,null); else File.Move(temp,start);
+    }
+    static int Main(string[] args)
+    {
+        bool quiet = Array.IndexOf(args,"--quiet")>=0;
+        try
+        {
+            if(!Environment.Is64BitOperatingSystem) throw new PlatformNotSupportedException("需要 Windows x64。");
+            Console.OutputEncoding = new UTF8Encoding(false);
+            string local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+            string folder = Option(args,"--install-dir",Path.Combine(local,"Programs","BlueHatWorkbench"));
+            string cache = Option(args,"--cache-dir",Path.Combine(local,"BlueHatWorkbench","DownloadCache"));
+            string version = Path.Combine(folder,"versions",DateTime.UtcNow.ToString("yyyyMMddHHmmss")+"-"+Guid.NewGuid().ToString("N").Substring(0,8));
+            using(var mutex=new Mutex(false,@"Local\BlueHatWorkbenchPublicSetup"))
+            {
+                bool held;
+                try { held=mutex.WaitOne(0); } catch(AbandonedMutexException) { held=true; }
+                if(!held) throw new IOException("另一项蓝帽安装任务正在运行。");
+                try
+                {
+                    Directory.CreateDirectory(version);
+                    Console.WriteLine("正在安装蓝帽视频工作台。首次安装将下载经过校验的组件，请保持网络连接。");
+                    Extract(version);
+                    Python(version, Quote(Path.Combine(version,"packaging","provision.py"))+" "+Quote(cache));
+                    Python(version, Quote(Path.Combine(version,"packaging","launch.py"))+" --check");
+                    Activate(folder,version);
+                    string start = Path.Combine(folder,"Start-BlueHat.cmd");
+                    if(!quiet)
+                    {
+                        string desktop=Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
+                        string menu=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs),"Blue Hat Workbench");
+                        Shortcut(desktop,"蓝帽视频工作台",start,"",true);
+                        Shortcut(menu,"蓝帽视频工作台",start,"",true);
+                        Shortcut(menu,"配置蓝帽制作密钥",start,"--keys",false);
+                        Process.Start(new ProcessStartInfo(Path.Combine(desktop,"蓝帽视频工作台.lnk")){UseShellExecute=true});
+                    }
+                    Console.WriteLine("蓝帽工作台已安装。");
+                } finally { mutex.ReleaseMutex(); }
+            }
+            return 0;
+        }
+        catch(Exception error)
+        {
+            Console.Error.WriteLine(error.Message);
+            if(!quiet && !Console.IsInputRedirected){Console.WriteLine("按 Enter 关闭。");Console.ReadLine();}
+            return 1;
+        }
+    }
+}

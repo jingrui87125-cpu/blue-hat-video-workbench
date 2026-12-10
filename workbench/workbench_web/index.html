@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>蓝帽视频工作台 · RevLMP</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/library.css">
+  <script defer src="/app.js"></script>
+  <script defer src="/library.js"></script>
+  <script defer src="/style_library.js"></script>
+  <script defer src="/blue_asset_jobs.js"></script>
+</head>
+<body>
+  <div id="workbench-shell"></div>
+  <noscript>请启用 JavaScript 后使用社媒视频工作台。</noscript>
+  <section id="create-view" aria-labelledby="create-title" hidden>
+    <header class="create-heading">
+      <h1 id="create-title">新建视频项目</h1>
+      <p>上传一张需求表，选择运营账号。预览本期首镜后即可开始制作。</p>
+    </header>
+    <form id="project-form" enctype="multipart/form-data" novalidate>
+      <section class="edit-panel account-head" aria-labelledby="account-heading">
+        <div><h2 id="account-heading">账号预设</h2><p>每次制作一期视频，沿用所选账号的人物与画面设置。</p></div>
+        <div><label class="field-label" for="account-preset">选择运营账号</label>
+          <select id="account-preset" name="account_preset"><option value="">手动配置单个项目</option></select></div>
+        <small id="workbench-build" hidden></small>
+        <p id="account-info" role="status">正在读取本机账号预设…</p>
+      </section>
+      <section class="edit-panel" id="style-library-panel" hidden aria-label="蓝帽参考素材库">
+        <details id="style-library-details">
+          <summary>蓝帽参考素材库 <span>查看风格 · 批量上传</span></summary>
+          <p>按素材表达的含义选参考。上传到这里的素材可用于后续蓝帽项目，已生成首镜的项目继续用原来的参考。</p>
+          <div id="style-library-toolbar">
+            <label class="action outline">选择一批素材<input id="style-library-files" type="file" multiple accept=".png,.jpg,.jpeg,.webp,.mp4,.mov,.webm"></label>
+            <select id="style-library-category" aria-label="批次统一分类"></select>
+            <button type="button" class="font-trigger" id="style-library-fill">整批使用此分类</button>
+          </div>
+          <p class="style-help">可混选图片和视频。每批最多 32 个文件、共 96 MB，每个不超过 40 MB。上传的视频保留原件，可预览参考帧。静态生成只用图片。</p>
+          <div id="style-library-pending"></div>
+          <button type="button" class="action solid" id="style-library-save" hidden>确认分类并入库</button>
+          <p id="style-library-status" role="status"></p>
+          <div id="blue-asset-generator"></div>
+          <label class="field-label" for="style-library-filter">已入库参考</label>
+          <select id="style-library-filter"></select><div id="style-library-items"></div>
+        </details>
+      </section>
+      <section class="edit-panel" id="red-style-library-panel" hidden aria-label="红帽参考素材库">
+        <details id="red-style-library-details">
+          <summary>红帽参考素材库 <span>查看风格 · 批量上传</span></summary>
+          <p>只使用红帽自己的参考。缺少同类样式时可以先上传；原厂 PS 和轮上 WHP 分开。上传到这里的素材可用于后续红帽项目，已生成首镜的项目继续用原来的参考。</p>
+          <div id="red-style-library-toolbar">
+            <label class="action outline">选择一批素材<input id="red-style-library-files" type="file" multiple accept=".png,.jpg,.jpeg,.webp,.mp4,.mov,.webm"></label>
+            <select id="red-style-library-category" aria-label="批次统一分类"></select>
+            <button type="button" class="font-trigger" id="red-style-library-fill">整批使用此分类</button>
+          </div>
+          <p class="style-help">可混选图片和视频。每批最多 32 个文件、共 96 MB，每个不超过 40 MB。上传的视频保留原件，可预览参考帧。静态生成只用图片。</p>
+          <div id="red-style-library-pending"></div>
+          <button type="button" class="action solid" id="red-style-library-save" hidden>确认分类并入库</button>
+          <p id="red-style-library-status" role="status"></p>
+          <div id="red-blue-asset-generator"></div>
+          <label class="field-label" for="red-style-library-filter">已入库参考</label>
+          <select id="red-style-library-filter"></select><div id="red-style-library-items"></div>
+        </details>
+      </section>
+      <section class="edit-panel" id="source-panel" aria-labelledby="source-title">
+        <header><h2 id="source-title">需求与人物</h2><p>命名本期项目，上传脚本和人物参考。</p></header>
+        <label class="field-label" for="display-name">项目显示名 <span id="name-need" class="need">必填</span></label>
+        <input id="display-name" name="display_name" type="text" required maxlength="120" placeholder="例如：EP04 · BMW 工程手记" autocomplete="off">
+        <div class="drop-field" data-field="brief"></div>
+        <div class="drop-field" data-field="front"></div>
+        <label id="account-save-wrap" class="generation-option" hidden><input id="account-save" type="checkbox"><span id="account-save-text"></span></label>
+        <button id="account-options" type="button" class="font-trigger" aria-expanded="false" hidden>调整本期素材与制作设置</button>
+        <div class="drop-field" data-field="poses"></div>
+        <div class="drop-field" data-field="expressions"></div>
+      </section>
+      <section class="edit-panel" aria-labelledby="scene-title">
+        <header><h2 id="scene-title">画面与口播</h2><p>为首镜选择背景、主体和车标，并配置本期配音。</p></header>
+        <div class="drop-field" data-field="background"></div>
+        <div class="drop-field" data-field="vehicle"></div>
+        <div class="drop-field" data-field="emblem"></div>
+        <div class="drop-field" data-field="audio"></div>
+        <label class="generation-option" for="generate-missing">
+          <input id="generate-missing" name="generate_missing" type="checkbox" value="1">
+          <span>自动生成缺少的首镜图片<small>使用 Toookens 生成车辆、部件和车标图片。</small></span>
+        </label>
+      </section>
+      <section class="edit-panel" aria-labelledby="type-title">
+        <header><h2 id="type-title">制作设置</h2><p>设置字幕、花字和人物动作来源。</p></header>
+        <div class="type-settings" data-type="subtitle"></div>
+        <div class="type-settings" data-type="title"></div>
+        <label class="field-label" for="performance-mode">人物动作</label>
+        <select id="performance-mode" name="performance_mode">
+          <option value="dreamina">即梦双图全能参考 · 正式制作</option>
+          <option value="local">本地口型与微动作 · 简配</option>
+        </select>
+        <div class="drop-field" data-field="performance_video"></div>
+        <div class="drop-field" data-field="action_clips"></div>
+      </section>
+    </form>
+    <section class="proof edit-panel" id="proof" aria-labelledby="proof-title" hidden>
+      <header class="proof-header"><div><h2 id="proof-title">首镜预览与成片制作</h2><p id="project-title">本期首镜</p></div><span class="aspect">9∶16</span></header>
+      <div class="proof-layout">
+        <div class="monitor">
+          <div class="frame-status"><i aria-hidden="true"></i><span id="preview-state">等待生成</span></div>
+          <div class="mount"><div class="frame">
+            <img id="preview-image" alt="项目首镜预览" hidden>
+            <div id="no-example" class="empty-frame">等待首镜</div>
+          </div></div>
+          <div class="monitor-foot"><span id="frame-time">首镜定帧</span><span>1080 × 1920</span></div>
+        </div>
+        <div class="proof-body">
+          <p id="proof-description">上传本期资料后，点击「生成首镜预览」。</p>
+          <ul id="warnings" class="warnings" hidden></ul>
+          <div class="proof-actions" id="proof-actions" hidden>
+            <a class="action outline" id="open-image" target="_blank" rel="noopener">打开纯图 ↗</a>
+            <a class="action outline" id="download-image" download>下载 PNG ↓</a>
+          </div>
+          <label id="director-option" class="generation-option" for="director-enabled" hidden>
+            <input id="director-enabled" type="checkbox">
+            <span>启用导演规划与审片<small>正式制作时调用 OpenAI API。导演先规划分镜，通过抽帧审片后发布成片。</small></span>
+          </label>
+          <button class="action solid" id="render" type="button" aria-describedby="production-credit" hidden>开始制作</button>
+          <p id="production-credit" hidden>上传本 IP 的表演可直接使用。仅有静态图时，即梦用两张参考图分段生成 720p 动作，按段消耗积分并缓存。缺表情集时按图片供应商价格生成。实景使用即梦 CLI，新口播使用已配置的配音服务。</p>
+          <div id="job-panel" class="job" hidden>
+            <p id="job-info" role="status"></p>
+            <p id="presenter-receipt" hidden></p>
+            <a id="job-jianying" class="action outline" download hidden aria-describedby="job-jianying-help">下载可编辑草稿 ZIP</a>
+            <p id="job-jianying-help" class="hint" hidden></p>
+            <a id="job-download" class="action outline" hidden>下载成片</a>
+            <div id="review-panel" hidden>
+              <video id="review-player" controls playsinline preload="metadata" aria-label="本期待审视频"></video>
+              <a id="candidate-download" class="action outline" download>下载待审稿</a>
+              <ul id="review-issues" aria-label="导演返修意见"></ul>
+            </div>
+            <button id="job-reconnect" type="button" class="font-trigger" hidden>重新连接任务</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer class="create-bar">
+      <div class="bar-state" aria-live="polite" aria-atomic="true">
+        <strong id="requirements">正在载入设置…</strong>
+        <strong id="requirements-mobile">正在载入设置…</strong>
+        <span id="file-summary"></span>
+        <p id="error" class="error" role="alert" hidden></p>
+      </div>
+      <div class="bar-actions">
+        <button id="locate-missing" type="button" class="action outline" hidden>补填资料</button>
+        <a id="saved-project" class="action outline" hidden>查看已保存项目</a>
+        <button id="generate" form="project-form" class="action solid" type="submit" disabled>生成首镜预览</button>
+        <button id="generate-mobile" form="project-form" class="action solid" type="submit" disabled>生成首镜预览</button>
+      </div>
+    </footer>
+    <p id="live-status" class="sr-only" role="status"></p>
+  </section>
+
+  <dialog id="mouth-dialog" aria-labelledby="mouth-heading">
+    <h2 id="mouth-heading">校准嘴部</h2>
+    <p id="mouth-instructions">拖动框住原图的嘴唇及嘴角。也可以用下方百分比微调。</p>
+    <div id="mouth-stage">
+      <img id="mouth-source" alt="待校准的人物原图" draggable="false">
+      <span id="mouth-selection" hidden></span>
+    </div>
+    <div class="mouth-coordinates" aria-label="原图中的嘴部位置，百分比">
+      <label>左 %<input type="number" min="0" max="100" step="any" id="mouth-x0"></label>
+      <label>上 %<input type="number" min="0" max="100" step="any" id="mouth-y0"></label>
+      <label>右 %<input type="number" min="0" max="100" step="any" id="mouth-x1"></label>
+      <label>下 %<input type="number" min="0" max="100" step="any" id="mouth-y1"></label>
+    </div>
+    <p id="mouth-message" role="status"></p>
+    <div class="mouth-actions">
+      <button type="button" class="font-trigger" id="mouth-auto">恢复自动识别</button>
+      <button type="button" class="font-trigger" id="mouth-cancel">取消</button>
+      <button type="button" class="action production" id="mouth-save">使用此框</button>
+    </div>
+  </dialog>
+</body>
+</html>

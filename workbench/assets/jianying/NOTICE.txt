@@ -1,0 +1,4 @@
+draft_content_template.json and draft_meta_info.json are unmodified templates from
+pyJianYingDraft 0.3.1, https://github.com/GuanYixuan/pyJianYingDraft
+Distributed under Apache License 2.0. See LICENSE.
+The workbench generates new draft files from these templates.

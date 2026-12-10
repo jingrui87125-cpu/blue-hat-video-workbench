@@ -1,0 +1,232 @@
+{
+  "Resources/00 picture.mp4": {
+    "input": "picture",
+    "sha256": "d1fc4c3e915ae8b4e30a1b963e90d640bb8737ca19224810491b66b1de7aff4c",
+    "bytes": 40365504
+  },
+  "Resources/001 James · 已提速至1.20倍的原旁白.wav": {
+    "input": "000.wav",
+    "sha256": "da812e057a9b8ec8ce203f0c310703193104b693efdfe130e9b0b105c398e973",
+    "bytes": 8572844
+  },
+  "Resources/002 上屏 · 3.0L V6.wav": {
+    "input": "001.wav",
+    "sha256": "3ee0f54346efe208a372be240495793b55ea1ed9f06d2a05a93bc5dc7cc8dbe0",
+    "bytes": 43244
+  },
+  "Resources/003 上屏 · CLIO V6 _ PHASE 2.wav": {
+    "input": "002.wav",
+    "sha256": "08e34f124214d5244736050c711c5580d476b9922c781f7f9d327c2cb7117bf3",
+    "bytes": 43244
+  },
+  "Resources/004 上屏 · CLIO V6 TROPHY.wav": {
+    "input": "003.wav",
+    "sha256": "e8c7487f1bfc24fdc01998caa4b882ce98c6c771a8029757c057e8274281fba2",
+    "bytes": 75244
+  },
+  "Resources/005 上屏 · RENAULT 5 TURBO.wav": {
+    "input": "004.wav",
+    "sha256": "04c8868389d511bd14f09cbc6d3ecb99023be27caf64349aa14c83f66003a3f1",
+    "bytes": 81644
+  },
+  "Resources/006 上屏 · AHEAD OF THE REAR AXLE.wav": {
+    "input": "005.wav",
+    "sha256": "49d99a1e34380d695993b499481b6d0255e0263a08011a9ed2ba4e6a46391c34",
+    "bytes": 88044
+  },
+  "Resources/007 上屏 · ≈ 20 CM WIDER.wav": {
+    "input": "006.wav",
+    "sha256": "0eaac26199167b2e608ebe46cbc5728713c311e9b193852c404f664e822978fe",
+    "bytes": 68844
+  },
+  "Resources/008 上屏 · vs STANDARD CLIO.wav": {
+    "input": "007.wav",
+    "sha256": "50d55c87f4cf99cf6810a31975d305081c8632b9d703139570118d14ccf5ce0c",
+    "bytes": 88044
+  },
+  "Resources/009 上屏 · SIDE INTAKE.wav": {
+    "input": "008.wav",
+    "sha256": "1d8eb8a9e662be733ac0c84ce92333e08184785350ecc44be34f34d6f8bac6ee",
+    "bytes": 62444
+  },
+  "Resources/010 上屏 · DYNO DEMO _ PONTIAC G8.wav": {
+    "input": "009.wav",
+    "sha256": "d0f82af55f8ad962572f54458fbc217279b5fb385d571e262981234aa2e18ea4",
+    "bytes": 56044
+  },
+  "Resources/011 上屏 · @ 7,150 RPM.wav": {
+    "input": "010.wav",
+    "sha256": "4592b4dd87aac343d3fa19646cb932772f7ad0cf529d430ebb70a4a0cf116904",
+    "bytes": 62444
+  },
+  "Resources/012 上屏 · 2 SEATS.wav": {
+    "input": "011.wav",
+    "sha256": "6b80ec5a9c2c7d16a60f514ef20f8cbbf75ccefba01dd16d6ac5ef4ad32be65b",
+    "bytes": 43244
+  },
+  "Resources/013 上屏 · 67 L UP FRONT.wav": {
+    "input": "012.wav",
+    "sha256": "f9c1b3698287ed166991d294219b67650448dd25c504148ea797b3a99c0b6b7c",
+    "bytes": 68844
+  },
+  "Resources/014 上屏 · LONGER WHEELBASE.wav": {
+    "input": "013.wav",
+    "sha256": "be9133bdd1b53eb1984ff941f44d2562841bb970dc10b2bf02051905474dbe88",
+    "bytes": 88044
+  },
+  "Resources/015 上屏 · WIDER FRONT TRACK.wav": {
+    "input": "014.wav",
+    "sha256": "1f236e3dc21f1a42157bb29765409537956878a3c7f32ecb4eb1fbd9d658615a",
+    "bytes": 88044
+  },
+  "Resources/016 上屏 · 0–100 KM_H.wav": {
+    "input": "015.wav",
+    "sha256": "10a26273d2b51645940e4d1eb9121323935effadc761ecbf54db440c3ad5d9c0",
+    "bytes": 56044
+  },
+  "Resources/017 上屏 · 5.8 S.wav": {
+    "input": "016.wav",
+    "sha256": "47644ff152e84acfaf9f80976db41f94c37f0840aab13b9cf47d183e7b2ed589",
+    "bytes": 30444
+  },
+  "Resources/018 上屏 · ONBOARD _ CLIO 2.0 RALLY.wav": {
+    "input": "017.wav",
+    "sha256": "ec8f81e4ccb2108219ee806dc8347244abbacf14ea6d92f2eacce9fb459c6342",
+    "bytes": 75244
+  },
+  "Resources/019 上屏 · REAR SEATS OR A V6_.wav": {
+    "input": "018.wav",
+    "sha256": "13b33f072ccac4aeeea4d431c37c69518961023224a62767b9b085435e4e367a",
+    "bytes": 88044
+  },
+  "Resources/030 跳上画面.wav": {
+    "input": "029.wav",
+    "sha256": "9cd8287bc63648ca8d8ef846e22da68d6c45d797a0c4a8f3fb1c992b5777dff3",
+    "bytes": 53804
+  },
+  "Resources/020 镜头入画 · identity.wav": {
+    "input": "019.wav",
+    "sha256": "31742abaf544e6a8aea57b06337f97222e768480def491e22c367de4782001e0",
+    "bytes": 51244
+  },
+  "Resources/021 镜头入画 · trophy.wav": {
+    "input": "020.wav",
+    "sha256": "854be86c58e24fe08acab4769621035d6bababbdf34701404aea0d7a6de47f98",
+    "bytes": 38444
+  },
+  "Resources/022 镜头入画 · ancestor.wav": {
+    "input": "021.wav",
+    "sha256": "edf624e73678b3c7cb39c8ba6888bb0885b1dec19aeaa055e9943a8f2d9c9ace",
+    "bytes": 38444
+  },
+  "Resources/023 镜头入画 · real_rebuild.wav": {
+    "input": "022.wav",
+    "sha256": "1a1d3cac47363713226cf70a364f6cdb77025475d1255dd1553c0be022738327",
+    "bytes": 44844
+  },
+  "Resources/024 镜头入画 · cutaway.wav": {
+    "input": "023.wav",
+    "sha256": "12ebd40f6476209b0296b7613957c28964803004315f69bc53242471680e8629",
+    "bytes": 44844
+  },
+  "Resources/025 镜头入画 · width.wav": {
+    "input": "024.wav",
+    "sha256": "5675fd1edc3ed53851a2d31f5e474ababb5aff16ebcdd5ebe33df77531dbc69f",
+    "bytes": 38444
+  },
+  "Resources/026 镜头入画 · intake.wav": {
+    "input": "025.wav",
+    "sha256": "0e35193175f99c676ab83e629e0189123c761f0b181422a301ade27d5d577bd3",
+    "bytes": 44844
+  },
+  "Resources/037 捂耳 · 衣袖.wav": {
+    "input": "036.wav",
+    "sha256": "860cc1acb6bd853fc8f7eea8c92c8790c7ed9ec80d0b9cea57b15a21867f2398",
+    "bytes": 32684
+  },
+  "Resources/027 镜头入画 · frunk.wav": {
+    "input": "026.wav",
+    "sha256": "591ff19233cd7e32e4f9da376d581845090edfa268f22b83e73f5a48dc84825b",
+    "bytes": 44844
+  },
+  "Resources/028 镜头入画 · gearshift.wav": {
+    "input": "027.wav",
+    "sha256": "6a9d0c95179c659ed4a597bad5b6cc41a7f1b6d09765232b1424451753b562af",
+    "bytes": 38444
+  },
+  "Resources/029 镜头入画 · behind.wav": {
+    "input": "028.wav",
+    "sha256": "84552a4d2c1f90cde3144da14bb52e059252b595ccf90ad06831f5be5b3a041e",
+    "bytes": 38444
+  },
+  "Resources/041 扶帽 · 风声.wav": {
+    "input": "040.wav",
+    "sha256": "31943a3f395d6d323b6e6e83b0bf5f0d5274c152279e3396153f3a69d2bd61c7",
+    "bytes": 69164
+  },
+  "Resources/031 鞋底落地.wav": {
+    "input": "030.wav",
+    "sha256": "87f51bf6307c10e45eb2029cfb661f8b3ee6f33d529bf5a21a70705687483952",
+    "bytes": 51884
+  },
+  "Resources/032 后排滑走 · 导轨.wav": {
+    "input": "031.wav",
+    "sha256": "de33d0f5d76fad23cd10cdbe3e4783fdd2c04f271fa95a1c146226bb99e98f7b",
+    "bytes": 105644
+  },
+  "Resources/033 一屁股坐空.wav": {
+    "input": "032.wav",
+    "sha256": "7e026839b866a67ba68296483fbcc82983cdecb16f8a02e514c2919858bf7e75",
+    "bytes": 55724
+  },
+  "Resources/034 原厂印章落下.wav": {
+    "input": "033.wav",
+    "sha256": "14c4f31e22df8a1d5c2e4b6464cc93aee6621dfae06ffd533c2542f1ca7948ac",
+    "bytes": 57644
+  },
+  "Resources/035 后驱卡弹入.wav": {
+    "input": "034.wav",
+    "sha256": "6a7e4ae34900b6f2385072aff28ec0d7f49ac9799441d96a0ead5805c22731af",
+    "bytes": 40364
+  },
+  "Resources/036 原厂数字牌锁定.wav": {
+    "input": "035.wav",
+    "sha256": "da3a777133c9604c7ae8227bd18f618de4c3edb8750aea6bcafcfaf9de555646",
+    "bytes": 38444
+  },
+  "Resources/038 箱轮开始滚动.wav": {
+    "input": "037.wav",
+    "sha256": "3f8be9afd89e0a0883158dafe907d61439b1cac39a6a1486e7e9fda6577feb5d",
+    "bytes": 316844
+  },
+  "Resources/039 行李箱顶住.wav": {
+    "input": "038.wav",
+    "sha256": "16ba469d9181007ed27b9adfcfc72b43bede3dec2e3abc294e263ba106fd6334",
+    "bytes": 46124
+  },
+  "Resources/040 箱轮倒退.wav": {
+    "input": "039.wav",
+    "sha256": "eab8467fe01b8e9338737449c18961fca247202ba4d63c29859889c4efeb54d9",
+    "bytes": 157484
+  },
+  "Resources/042 入挡.wav": {
+    "input": "041.wav",
+    "sha256": "b5dda558c281f398fa21b201629e63e87b73dd9a3031c6d2e7ce5a59521db75a",
+    "bytes": 30764
+  },
+  "Resources/043 座椅回场.wav": {
+    "input": "042.wav",
+    "sha256": "2c7fced615f99b5d4ccc57246caf766d2b65eca8baa006ce7d1d8c6520a093e7",
+    "bytes": 107564
+  },
+  "Resources/044 座椅滑轨卡扣.wav": {
+    "input": "043.wav",
+    "sha256": "95f6a760942ea07b70341dd429312179e680964d87c4803fc8c39fb004f8c68b",
+    "bytes": 46124
+  },
+  "Resources/045 现场同期低频 · Pontiac 马力机.wav": {
+    "input": "044.wav",
+    "sha256": "556d7018f883b5d09799e406daaa5b1ad242b1162f285af78d3859902edbfb0c",
+    "bytes": 569644
+  }
+}

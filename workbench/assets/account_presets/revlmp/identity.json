@@ -1,0 +1,21 @@
+{
+  "action_roles": [],
+  "files": {
+    "action_clips": [],
+    "expressions": [],
+    "poses": [],
+    "front": [
+      {
+        "path": "front/01.webp",
+        "sha256": "680487cf61d3c78630ff414ae59d0f0fb4340249acbd14525e7c71aa55df9bf9"
+      }
+    ],
+    "performance_video": [
+      {
+        "path": "performance_video/01.mp4",
+        "sha256": "030fde53c5962befd7ebb7eaedc92093f3a5608d9f9b922cab6d032344ce6f19"
+      }
+    ]
+  },
+  "mouth_boxes": {}
+}

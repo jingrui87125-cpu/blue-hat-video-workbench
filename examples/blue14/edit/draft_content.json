@@ -1,0 +1,2035 @@
+{
+  "canvas_config": {
+    "width": 1080,
+    "height": 1920,
+    "ratio": "original"
+  },
+  "color_space": 0,
+  "config": {
+    "adjust_max_index": 1,
+    "attachment_info": [],
+    "combination_max_index": 1,
+    "export_range": null,
+    "extract_audio_last_index": 1,
+    "lyrics_recognition_id": "",
+    "lyrics_sync": true,
+    "lyrics_taskinfo": [],
+    "maintrack_adsorb": true,
+    "material_save_mode": 0,
+    "multi_language_current": "none",
+    "multi_language_list": [],
+    "multi_language_main": "none",
+    "multi_language_mode": "none",
+    "original_sound_last_index": 1,
+    "record_audio_last_index": 1,
+    "sticker_max_index": 1,
+    "subtitle_keywords_config": null,
+    "subtitle_recognition_id": "",
+    "subtitle_sync": true,
+    "subtitle_taskinfo": [],
+    "system_font_list": [],
+    "video_mute": false,
+    "zoom_info_params": null
+  },
+  "cover": null,
+  "create_time": 1796725263380210,
+  "duration": 89300000,
+  "extra_info": null,
+  "fps": 30.0,
+  "free_render_index_mode_on": false,
+  "group_container": null,
+  "id": "689F47DA-FD8E-4CDE-90F4-3F501B2857FF",
+  "keyframe_graph_list": [],
+  "keyframes": {
+    "adjusts": [],
+    "audios": [],
+    "effects": [],
+    "filters": [],
+    "handwrites": [],
+    "stickers": [],
+    "texts": [],
+    "videos": []
+  },
+  "last_modified_platform": {
+    "app_id": 3704,
+    "app_source": "lv",
+    "app_version": "5.9.0",
+    "os": "windows"
+  },
+  "platform": {
+    "app_id": 3704,
+    "app_source": "lv",
+    "app_version": "5.9.0",
+    "os": "windows"
+  },
+  "materials": {
+    "ai_translates": [],
+    "audio_balances": [],
+    "audio_effects": [],
+    "audio_fades": [],
+    "audio_track_indexes": [],
+    "audios": [
+      {
+        "id": "60BB5BE0-4664-45F1-9F03-8DFDB80B4F76",
+        "material_name": "001 James · 已提速至1.20倍的原旁白.wav",
+        "local_material_id": "e9624da7-76a3-4979-84a5-db257373df41",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/001 James · 已提速至1.20倍的原旁白.wav",
+        "duration": 89300000,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "001 James · 已提速至1.20倍的原旁白.wav",
+        "music_id": "60BB5BE0-4664-45F1-9F03-8DFDB80B4F76",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "FAE4E199-01AF-4204-9624-F8717058961F",
+        "material_name": "002 上屏 · 3.0L V6.wav",
+        "local_material_id": "622a6b8f-cab7-4930-b1ea-9faffde1d1e5",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/002 上屏 · 3.0L V6.wav",
+        "duration": 225000,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "002 上屏 · 3.0L V6.wav",
+        "music_id": "FAE4E199-01AF-4204-9624-F8717058961F",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "5D6DC93B-081C-47B3-8772-260EC932115F",
+        "material_name": "003 上屏 · CLIO V6 _ PHASE 2.wav",
+        "local_material_id": "d7134c2d-3270-45be-aacc-e04e5be0a6c7",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/003 上屏 · CLIO V6 _ PHASE 2.wav",
+        "duration": 225000,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "003 上屏 · CLIO V6 _ PHASE 2.wav",
+        "music_id": "5D6DC93B-081C-47B3-8772-260EC932115F",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "D98F192D-3A40-4EDD-BA98-161EAE3FAA62",
+        "material_name": "004 上屏 · CLIO V6 TROPHY.wav",
+        "local_material_id": "49b8edb2-1ecd-402a-b713-85742223cb42",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/004 上屏 · CLIO V6 TROPHY.wav",
+        "duration": 391667,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "004 上屏 · CLIO V6 TROPHY.wav",
+        "music_id": "D98F192D-3A40-4EDD-BA98-161EAE3FAA62",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "DAC17E04-03CE-47AC-BC9E-5FC8ED9D3E5C",
+        "material_name": "005 上屏 · RENAULT 5 TURBO.wav",
+        "local_material_id": "62fde9c7-5302-4125-b738-157e62d40ff0",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/005 上屏 · RENAULT 5 TURBO.wav",
+        "duration": 425000,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "005 上屏 · RENAULT 5 TURBO.wav",
+        "music_id": "DAC17E04-03CE-47AC-BC9E-5FC8ED9D3E5C",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "56E9C282-383A-44E8-969B-2EB0F3E98160",
+        "material_name": "006 上屏 · AHEAD OF THE REAR AXLE.wav",
+        "local_material_id": "4be165bc-2c68-492e-8275-de4b1fef37bb",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/006 上屏 · AHEAD OF THE REAR AXLE.wav",
+        "duration": 458333,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "006 上屏 · AHEAD OF THE REAR AXLE.wav",
+        "music_id": "56E9C282-383A-44E8-969B-2EB0F3E98160",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "C09D1A6F-3F36-4FC6-8C3F-C4A031FDA6D7",
+        "material_name": "007 上屏 · ≈ 20 CM WIDER.wav",
+        "local_material_id": "e2a25945-c14c-4879-b191-fd7dd092cc9d",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/007 上屏 · ≈ 20 CM WIDER.wav",
+        "duration": 358333,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "007 上屏 · ≈ 20 CM WIDER.wav",
+        "music_id": "C09D1A6F-3F36-4FC6-8C3F-C4A031FDA6D7",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "1D6FC90E-7392-4299-B4CF-64F83745EE10",
+        "material_name": "008 上屏 · vs STANDARD CLIO.wav",
+        "local_material_id": "e0b08017-d98a-4844-be15-d30f3cd750c0",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/008 上屏 · vs STANDARD CLIO.wav",
+        "duration": 458333,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "008 上屏 · vs STANDARD CLIO.wav",
+        "music_id": "1D6FC90E-7392-4299-B4CF-64F83745EE10",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "BDC7D331-C9BF-49A9-99FE-8550B2F43F52",
+        "material_name": "009 上屏 · SIDE INTAKE.wav",
+        "local_material_id": "fc4095f8-b335-4033-a6cd-f1ea3a032e9a",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/009 上屏 · SIDE INTAKE.wav",
+        "duration": 325000,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "009 上屏 · SIDE INTAKE.wav",
+        "music_id": "BDC7D331-C9BF-49A9-99FE-8550B2F43F52",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "B5B4308F-1467-4BFA-9A7C-F6180E278524",
+        "material_name": "010 上屏 · DYNO DEMO _ PONTIAC G8.wav",
+        "local_material_id": "71fd27eb-00ad-4d70-a0c1-547ada80acc8",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/010 上屏 · DYNO DEMO _ PONTIAC G8.wav",
+        "duration": 291667,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "010 上屏 · DYNO DEMO _ PONTIAC G8.wav",
+        "music_id": "B5B4308F-1467-4BFA-9A7C-F6180E278524",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "559907BA-867B-49CB-BFAB-DEE2E685441B",
+        "material_name": "011 上屏 · @ 7,150 RPM.wav",
+        "local_material_id": "fe43af54-9892-4830-93da-484af66e2f22",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/011 上屏 · @ 7,150 RPM.wav",
+        "duration": 325000,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "011 上屏 · @ 7,150 RPM.wav",
+        "music_id": "559907BA-867B-49CB-BFAB-DEE2E685441B",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "8DD45E62-FA0C-48D1-8450-C17E386B0B56",
+        "material_name": "012 上屏 · 2 SEATS.wav",
+        "local_material_id": "fd074683-daf8-423c-98e3-095fb5e3d619",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/012 上屏 · 2 SEATS.wav",
+        "duration": 225000,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "012 上屏 · 2 SEATS.wav",
+        "music_id": "8DD45E62-FA0C-48D1-8450-C17E386B0B56",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "712EA8B7-A12B-4805-8301-E0B674548C62",
+        "material_name": "013 上屏 · 67 L UP FRONT.wav",
+        "local_material_id": "3aea6049-0e0b-4543-bf89-8dd4e7af66c8",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/013 上屏 · 67 L UP FRONT.wav",
+        "duration": 358333,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "013 上屏 · 67 L UP FRONT.wav",
+        "music_id": "712EA8B7-A12B-4805-8301-E0B674548C62",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "04D37BCA-36B9-4925-8546-F6407C7DF7F1",
+        "material_name": "014 上屏 · LONGER WHEELBASE.wav",
+        "local_material_id": "fdbe3500-f591-48ee-9269-3286e29d40f8",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/014 上屏 · LONGER WHEELBASE.wav",
+        "duration": 458333,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "014 上屏 · LONGER WHEELBASE.wav",
+        "music_id": "04D37BCA-36B9-4925-8546-F6407C7DF7F1",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "589F67DD-0873-4E05-B8EB-570DD7BCE643",
+        "material_name": "015 上屏 · WIDER FRONT TRACK.wav",
+        "local_material_id": "bdc07892-415c-41e7-aa3e-79f035fe1f38",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/015 上屏 · WIDER FRONT TRACK.wav",
+        "duration": 458333,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "015 上屏 · WIDER FRONT TRACK.wav",
+        "music_id": "589F67DD-0873-4E05-B8EB-570DD7BCE643",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "2AA0FD9F-2BED-4BB1-8C8D-CFB3B57324DD",
+        "material_name": "016 上屏 · 0–100 KM_H.wav",
+        "local_material_id": "747c6fd9-2808-4c49-b996-f8dd21196013",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/016 上屏 · 0–100 KM_H.wav",
+        "duration": 291667,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "016 上屏 · 0–100 KM_H.wav",
+        "music_id": "2AA0FD9F-2BED-4BB1-8C8D-CFB3B57324DD",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "3CEC0B88-31D5-4DDB-9FB6-10134459E185",
+        "material_name": "017 上屏 · 5.8 S.wav",
+        "local_material_id": "05e4ce25-53af-4cfb-b85b-4fedc436f729",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/017 上屏 · 5.8 S.wav",
+        "duration": 158333,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "017 上屏 · 5.8 S.wav",
+        "music_id": "3CEC0B88-31D5-4DDB-9FB6-10134459E185",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "82ADA154-51A5-4A02-A96E-35B7BDEF17C9",
+        "material_name": "018 上屏 · ONBOARD _ CLIO 2.0 RALLY.wav",
+        "local_material_id": "e77eae5f-7cda-4302-be0d-89d071ed6a72",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/018 上屏 · ONBOARD _ CLIO 2.0 RALLY.wav",
+        "duration": 391667,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "018 上屏 · ONBOARD _ CLIO 2.0 RALLY.wav",
+        "music_id": "82ADA154-51A5-4A02-A96E-35B7BDEF17C9",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "419C42FC-E032-4149-B909-BA368669AB2E",
+        "material_name": "019 上屏 · REAR SEATS OR A V6_.wav",
+        "local_material_id": "4877d0e8-ae2a-4325-92cb-aa7f4da53fde",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/019 上屏 · REAR SEATS OR A V6_.wav",
+        "duration": 458333,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "019 上屏 · REAR SEATS OR A V6_.wav",
+        "music_id": "419C42FC-E032-4149-B909-BA368669AB2E",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "DCDA64AA-FAB0-49EE-A7ED-1A3CBA0415D3",
+        "material_name": "030 跳上画面.wav",
+        "local_material_id": "9ebf8e06-3ce1-4299-9440-d42aaeb06b61",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/030 跳上画面.wav",
+        "duration": 280000,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "030 跳上画面.wav",
+        "music_id": "DCDA64AA-FAB0-49EE-A7ED-1A3CBA0415D3",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "F167E318-7F21-41D5-9A21-CEE1D4C86FCE",
+        "material_name": "020 镜头入画 · identity.wav",
+        "local_material_id": "94cd523c-2da0-490c-8cb1-4ec7b8aaedf8",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/020 镜头入画 · identity.wav",
+        "duration": 266667,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "020 镜头入画 · identity.wav",
+        "music_id": "F167E318-7F21-41D5-9A21-CEE1D4C86FCE",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "E6663C90-6834-47B0-8BC8-9B2CD13C7A17",
+        "material_name": "021 镜头入画 · trophy.wav",
+        "local_material_id": "e1ea22e8-a112-4fa0-a9b5-d76a6a6ad378",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/021 镜头入画 · trophy.wav",
+        "duration": 200000,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "021 镜头入画 · trophy.wav",
+        "music_id": "E6663C90-6834-47B0-8BC8-9B2CD13C7A17",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "84A1ACF0-FF45-46D9-9E87-7A5480B17A9D",
+        "material_name": "022 镜头入画 · ancestor.wav",
+        "local_material_id": "5980a597-95b4-49a7-ab32-c7e3872908e4",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/022 镜头入画 · ancestor.wav",
+        "duration": 200000,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "022 镜头入画 · ancestor.wav",
+        "music_id": "84A1ACF0-FF45-46D9-9E87-7A5480B17A9D",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "99AF4675-4599-4794-AA13-34F29ED67E2C",
+        "material_name": "023 镜头入画 · real_rebuild.wav",
+        "local_material_id": "58dfc0bf-cd2c-4ab8-875b-3d2d0c448045",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/023 镜头入画 · real_rebuild.wav",
+        "duration": 233333,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "023 镜头入画 · real_rebuild.wav",
+        "music_id": "99AF4675-4599-4794-AA13-34F29ED67E2C",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "EC6D444F-A1D6-4290-8A7C-1B6DD8F61C2C",
+        "material_name": "024 镜头入画 · cutaway.wav",
+        "local_material_id": "07d31857-8816-440d-b6cb-8288c5f40a77",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/024 镜头入画 · cutaway.wav",
+        "duration": 233333,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "024 镜头入画 · cutaway.wav",
+        "music_id": "EC6D444F-A1D6-4290-8A7C-1B6DD8F61C2C",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "924CFA6B-2DF7-4FE8-B167-FA0492E296C1",
+        "material_name": "025 镜头入画 · width.wav",
+        "local_material_id": "b62b118f-4a44-4a42-9134-9046024f0d68",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/025 镜头入画 · width.wav",
+        "duration": 200000,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "025 镜头入画 · width.wav",
+        "music_id": "924CFA6B-2DF7-4FE8-B167-FA0492E296C1",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "9353C842-71E2-489B-A113-45EFB86C55B9",
+        "material_name": "026 镜头入画 · intake.wav",
+        "local_material_id": "0bfc824d-bd93-4ecd-ac5f-4e6bf603f650",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/026 镜头入画 · intake.wav",
+        "duration": 233333,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "026 镜头入画 · intake.wav",
+        "music_id": "9353C842-71E2-489B-A113-45EFB86C55B9",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "9E808654-8008-40B1-86EF-229FE5966941",
+        "material_name": "037 捂耳 · 衣袖.wav",
+        "local_material_id": "b6b74ab0-a331-42ab-91cd-b4c61880d642",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/037 捂耳 · 衣袖.wav",
+        "duration": 170000,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "037 捂耳 · 衣袖.wav",
+        "music_id": "9E808654-8008-40B1-86EF-229FE5966941",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "5A11269B-2707-4AD3-9969-F1508D224426",
+        "material_name": "027 镜头入画 · frunk.wav",
+        "local_material_id": "6bf32ffb-468a-457a-957b-a4791b875069",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/027 镜头入画 · frunk.wav",
+        "duration": 233333,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "027 镜头入画 · frunk.wav",
+        "music_id": "5A11269B-2707-4AD3-9969-F1508D224426",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "3784099E-6593-4A15-AAFC-F60862092987",
+        "material_name": "028 镜头入画 · gearshift.wav",
+        "local_material_id": "cee2037d-0a3c-460a-841c-ccda1df4d57a",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/028 镜头入画 · gearshift.wav",
+        "duration": 200000,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "028 镜头入画 · gearshift.wav",
+        "music_id": "3784099E-6593-4A15-AAFC-F60862092987",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "17BC2A40-2DA6-48B7-A7A1-EB3B33B646AB",
+        "material_name": "029 镜头入画 · behind.wav",
+        "local_material_id": "f0394fc9-4ee4-488e-8365-e9e72c522681",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/029 镜头入画 · behind.wav",
+        "duration": 200000,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "029 镜头入画 · behind.wav",
+        "music_id": "17BC2A40-2DA6-48B7-A7A1-EB3B33B646AB",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "205A9A2B-9DDF-4A09-9E9C-B78011438E89",
+        "material_name": "041 扶帽 · 风声.wav",
+        "local_material_id": "b63fc7c3-3eb0-4c11-b23a-ccafe487446d",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/041 扶帽 · 风声.wav",
+        "duration": 360000,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "041 扶帽 · 风声.wav",
+        "music_id": "205A9A2B-9DDF-4A09-9E9C-B78011438E89",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "70E6EFDA-AFE5-487C-91FB-9332DA3F306F",
+        "material_name": "031 鞋底落地.wav",
+        "local_material_id": "5dd52f2b-2bf8-4138-8600-cfbee96a27f5",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/031 鞋底落地.wav",
+        "duration": 270000,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "031 鞋底落地.wav",
+        "music_id": "70E6EFDA-AFE5-487C-91FB-9332DA3F306F",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "301A4863-6E17-4F8A-868D-9A67DE6EF35F",
+        "material_name": "032 后排滑走 · 导轨.wav",
+        "local_material_id": "c1c0c66b-4e4d-4481-8021-0f34f60c823f",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/032 后排滑走 · 导轨.wav",
+        "duration": 550000,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "032 后排滑走 · 导轨.wav",
+        "music_id": "301A4863-6E17-4F8A-868D-9A67DE6EF35F",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "B1087B83-6DFD-4856-9928-6711C4AD70FD",
+        "material_name": "033 一屁股坐空.wav",
+        "local_material_id": "e7cd14a1-d5a5-406a-b424-be710a9c23a0",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/033 一屁股坐空.wav",
+        "duration": 290000,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "033 一屁股坐空.wav",
+        "music_id": "B1087B83-6DFD-4856-9928-6711C4AD70FD",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "29ED5FE4-38D9-4926-90F7-4774F5EE240C",
+        "material_name": "034 原厂印章落下.wav",
+        "local_material_id": "0cbe1ee8-6d38-4422-9da2-c03f2b53069c",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/034 原厂印章落下.wav",
+        "duration": 300000,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "034 原厂印章落下.wav",
+        "music_id": "29ED5FE4-38D9-4926-90F7-4774F5EE240C",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "0D013993-AC0E-41CB-9315-C27B6419E140",
+        "material_name": "035 后驱卡弹入.wav",
+        "local_material_id": "5c58c693-03b5-47b8-9f16-9be5e5974c44",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/035 后驱卡弹入.wav",
+        "duration": 210000,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "035 后驱卡弹入.wav",
+        "music_id": "0D013993-AC0E-41CB-9315-C27B6419E140",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "590D0182-D25C-4617-813E-AE751CD5D303",
+        "material_name": "036 原厂数字牌锁定.wav",
+        "local_material_id": "66a44855-93cc-402a-9448-f8db73da12b2",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/036 原厂数字牌锁定.wav",
+        "duration": 200000,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "036 原厂数字牌锁定.wav",
+        "music_id": "590D0182-D25C-4617-813E-AE751CD5D303",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "182451D8-FBDE-4D69-A739-87247E93B1FA",
+        "material_name": "038 箱轮开始滚动.wav",
+        "local_material_id": "1664422d-e9a4-4294-98bd-dbc791853a9d",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/038 箱轮开始滚动.wav",
+        "duration": 1650000,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "038 箱轮开始滚动.wav",
+        "music_id": "182451D8-FBDE-4D69-A739-87247E93B1FA",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "5A278E8E-4BEA-480E-8862-9F63F3614DF6",
+        "material_name": "039 行李箱顶住.wav",
+        "local_material_id": "aa0e9cba-a2dd-4ad7-9da0-90f978dbc457",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/039 行李箱顶住.wav",
+        "duration": 240000,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "039 行李箱顶住.wav",
+        "music_id": "5A278E8E-4BEA-480E-8862-9F63F3614DF6",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "3074E56F-C77B-45B5-A2C9-4D27DF973F3D",
+        "material_name": "040 箱轮倒退.wav",
+        "local_material_id": "3f285810-aa15-4841-9b1c-d06e352dc9b8",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/040 箱轮倒退.wav",
+        "duration": 820000,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "040 箱轮倒退.wav",
+        "music_id": "3074E56F-C77B-45B5-A2C9-4D27DF973F3D",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "9EFFA017-82A6-4C9E-A647-33412674E182",
+        "material_name": "042 入挡.wav",
+        "local_material_id": "80af3ddb-2db0-4dc3-a240-5e9bc8724255",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/042 入挡.wav",
+        "duration": 160000,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "042 入挡.wav",
+        "music_id": "9EFFA017-82A6-4C9E-A647-33412674E182",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "7DF5F08C-1416-4939-9EF9-49392D7FDCD5",
+        "material_name": "043 座椅回场.wav",
+        "local_material_id": "56ee022a-fb04-4d1b-a48a-3fae68e23688",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/043 座椅回场.wav",
+        "duration": 560000,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "043 座椅回场.wav",
+        "music_id": "7DF5F08C-1416-4939-9EF9-49392D7FDCD5",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "DCAB18CB-62FC-4ACC-A306-8B57B3705321",
+        "material_name": "044 座椅滑轨卡扣.wav",
+        "local_material_id": "32ab3a6f-752a-4041-b35b-eb31cf6a4e76",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/044 座椅滑轨卡扣.wav",
+        "duration": 240000,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "044 座椅滑轨卡扣.wav",
+        "music_id": "DCAB18CB-62FC-4ACC-A306-8B57B3705321",
+        "check_flag": 3,
+        "wave_points": []
+      },
+      {
+        "id": "4515FF05-F4F0-475F-8ED4-4ABB4A69306A",
+        "material_name": "045 现场同期低频 · Pontiac 马力机.wav",
+        "local_material_id": "e09b44a1-d8f9-4a89-8d7f-86a6e93630a1",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/045 现场同期低频 · Pontiac 马力机.wav",
+        "duration": 2966667,
+        "category_id": "",
+        "type": "extract_music",
+        "name": "045 现场同期低频 · Pontiac 马力机.wav",
+        "music_id": "4515FF05-F4F0-475F-8ED4-4ABB4A69306A",
+        "check_flag": 3,
+        "wave_points": []
+      }
+    ],
+    "beats": [],
+    "canvases": [],
+    "chromas": [],
+    "color_curves": [],
+    "digital_humans": [],
+    "drafts": [],
+    "effects": [],
+    "flowers": [],
+    "green_screens": [],
+    "handwrites": [],
+    "hsl": [],
+    "images": [],
+    "log_color_wheels": [],
+    "loudnesses": [],
+    "manual_deformations": [],
+    "masks": [],
+    "material_animations": [],
+    "material_colors": [],
+    "multi_language_refs": [],
+    "placeholders": [],
+    "plugin_effects": [],
+    "primary_color_wheels": [],
+    "realtime_denoises": [],
+    "shapes": [],
+    "smart_crops": [],
+    "smart_relights": [],
+    "sound_channel_mappings": [],
+    "speeds": [],
+    "stickers": [],
+    "tail_leaders": [],
+    "text_templates": [],
+    "texts": [],
+    "time_marks": [],
+    "transitions": [],
+    "video_effects": [],
+    "video_trackings": [],
+    "videos": [
+      {
+        "id": "AD283444-D826-4910-B043-23F4D2002CF3",
+        "material_name": "00 picture.mp4",
+        "local_material_id": "4d20b67c-3109-461d-9fbc-a0d9abbb6f88",
+        "category_name": "local",
+        "path": "__WORKBENCH_DRAFT_ROOT__/Resources/00 picture.mp4",
+        "duration": 89300000,
+        "category_id": "",
+        "type": "video",
+        "width": 1080,
+        "height": 1920,
+        "crop": {
+          "upper_left_x": 0.0,
+          "upper_left_y": 0.0,
+          "upper_right_x": 1.0,
+          "upper_right_y": 0.0,
+          "lower_left_x": 0.0,
+          "lower_left_y": 1.0,
+          "lower_right_x": 1.0,
+          "lower_right_y": 1.0
+        },
+        "crop_ratio": "free",
+        "crop_scale": 1.0,
+        "material_id": "AD283444-D826-4910-B043-23F4D2002CF3",
+        "check_flag": 63487,
+        "media_path": "",
+        "has_audio": false
+      }
+    ],
+    "vocal_beautifys": [],
+    "vocal_separations": []
+  },
+  "mutable_config": null,
+  "name": "蓝帽第14期 后座让给V6 剪映精调",
+  "new_version": "110.0.0",
+  "relationships": [],
+  "render_index_track_mode_on": false,
+  "retouch_cover": null,
+  "source": "default",
+  "static_cover_image_path": "",
+  "time_marks": null,
+  "tracks": [
+    {
+      "attribute": 0,
+      "flag": 0,
+      "id": "D7376830-D6AD-4758-9679-82D7891B6F8F",
+      "is_default_name": false,
+      "name": "画面 · 无原声，含花字与字幕",
+      "segments": [
+        {
+          "id": "BBACB4F7-E83F-432B-AAD5-BD0F026A5DDB",
+          "material_id": "AD283444-D826-4910-B043-23F4D2002CF3",
+          "target_timerange": {
+            "start": 0,
+            "duration": 89300000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 89300000
+          },
+          "track_render_index": 0,
+          "render_index": 0,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 0.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true,
+          "clip": {
+            "alpha": 1,
+            "flip": {
+              "horizontal": false,
+              "vertical": false
+            },
+            "rotation": 0.0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "transform": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "uniform_scale": {
+            "on": false,
+            "value": 1.0
+          }
+        }
+      ],
+      "type": "video"
+    },
+    {
+      "attribute": 0,
+      "flag": 0,
+      "id": "F0471314-27DF-4C3A-9908-70916D2CFAB2",
+      "is_default_name": false,
+      "name": "01 旁白 · James 1.2倍",
+      "segments": [
+        {
+          "id": "5829EDA8-B362-421D-8816-3B5B766C4C8F",
+          "material_id": "60BB5BE0-4664-45F1-9F03-8DFDB80B4F76",
+          "target_timerange": {
+            "start": 0,
+            "duration": 89300000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 89300000
+          },
+          "track_render_index": 1,
+          "render_index": 100,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        }
+      ],
+      "type": "audio"
+    },
+    {
+      "attribute": 0,
+      "flag": 0,
+      "id": "6A29784D-F7CF-41DE-9D74-2558C031470C",
+      "is_default_name": false,
+      "name": "02 花字 · 打字机",
+      "segments": [
+        {
+          "id": "6C0FABB3-333C-4257-A88E-1ADD955AD1C7",
+          "material_id": "FAE4E199-01AF-4204-9624-F8717058961F",
+          "target_timerange": {
+            "start": 3866667,
+            "duration": 225000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 225000
+          },
+          "track_render_index": 2,
+          "render_index": 200,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        },
+        {
+          "id": "518AFB17-AA16-4D6A-85D4-E35E8E7153A7",
+          "material_id": "5D6DC93B-081C-47B3-8772-260EC932115F",
+          "target_timerange": {
+            "start": 10400000,
+            "duration": 225000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 225000
+          },
+          "track_render_index": 2,
+          "render_index": 200,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        },
+        {
+          "id": "5C712BB9-1D05-475A-BBC5-D6F0F17F4AB2",
+          "material_id": "D98F192D-3A40-4EDD-BA98-161EAE3FAA62",
+          "target_timerange": {
+            "start": 16366667,
+            "duration": 391666
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 391666
+          },
+          "track_render_index": 2,
+          "render_index": 200,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        },
+        {
+          "id": "DFD8037C-F4B5-489B-970C-7E345F67E6A4",
+          "material_id": "DAC17E04-03CE-47AC-BC9E-5FC8ED9D3E5C",
+          "target_timerange": {
+            "start": 18866667,
+            "duration": 425000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 425000
+          },
+          "track_render_index": 2,
+          "render_index": 200,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        },
+        {
+          "id": "6C27C504-39E8-4349-86CC-9E403FCF848A",
+          "material_id": "56E9C282-383A-44E8-969B-2EB0F3E98160",
+          "target_timerange": {
+            "start": 26433333,
+            "duration": 458334
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 458334
+          },
+          "track_render_index": 2,
+          "render_index": 200,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        },
+        {
+          "id": "B17DB15F-CD46-447B-96AA-7663B2B591C4",
+          "material_id": "C09D1A6F-3F36-4FC6-8C3F-C4A031FDA6D7",
+          "target_timerange": {
+            "start": 31933333,
+            "duration": 358334
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 358334
+          },
+          "track_render_index": 2,
+          "render_index": 200,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        },
+        {
+          "id": "D5506AB3-432A-4C11-B18B-4669AB0EAA3D",
+          "material_id": "BDC7D331-C9BF-49A9-99FE-8550B2F43F52",
+          "target_timerange": {
+            "start": 36666667,
+            "duration": 325000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 325000
+          },
+          "track_render_index": 2,
+          "render_index": 200,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        },
+        {
+          "id": "06265BD7-BD6B-4C3C-9B4E-692CC16235BC",
+          "material_id": "B5B4308F-1467-4BFA-9A7C-F6180E278524",
+          "target_timerange": {
+            "start": 41600000,
+            "duration": 291667
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 291667
+          },
+          "track_render_index": 2,
+          "render_index": 200,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        },
+        {
+          "id": "C7B19F95-1C78-43CC-ADB0-F7454C51BCF9",
+          "material_id": "559907BA-867B-49CB-BFAB-DEE2E685441B",
+          "target_timerange": {
+            "start": 47766667,
+            "duration": 325000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 325000
+          },
+          "track_render_index": 2,
+          "render_index": 200,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        },
+        {
+          "id": "BFE7FA20-0B98-4F5D-BF09-4AC842C1EC73",
+          "material_id": "8DD45E62-FA0C-48D1-8450-C17E386B0B56",
+          "target_timerange": {
+            "start": 54066667,
+            "duration": 225000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 225000
+          },
+          "track_render_index": 2,
+          "render_index": 200,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        },
+        {
+          "id": "0000E448-89C5-42B5-B4FD-2EE2B8DDAA77",
+          "material_id": "712EA8B7-A12B-4805-8301-E0B674548C62",
+          "target_timerange": {
+            "start": 57333333,
+            "duration": 358334
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 358334
+          },
+          "track_render_index": 2,
+          "render_index": 200,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        },
+        {
+          "id": "1C00CDF5-A25B-429A-B62B-D22AAF4C1D9B",
+          "material_id": "04D37BCA-36B9-4925-8546-F6407C7DF7F1",
+          "target_timerange": {
+            "start": 63266667,
+            "duration": 458333
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 458333
+          },
+          "track_render_index": 2,
+          "render_index": 200,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        },
+        {
+          "id": "1F142011-313E-4BC4-A4BE-77E80BD42239",
+          "material_id": "589F67DD-0873-4E05-B8EB-570DD7BCE643",
+          "target_timerange": {
+            "start": 66300000,
+            "duration": 458333
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 458333
+          },
+          "track_render_index": 2,
+          "render_index": 200,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        },
+        {
+          "id": "94382FBD-511E-4A2C-A022-323E2C379FA5",
+          "material_id": "2AA0FD9F-2BED-4BB1-8C8D-CFB3B57324DD",
+          "target_timerange": {
+            "start": 69433333,
+            "duration": 291667
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 291667
+          },
+          "track_render_index": 2,
+          "render_index": 200,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        },
+        {
+          "id": "4A699979-4E58-44E4-92BA-8D35041D22B4",
+          "material_id": "3CEC0B88-31D5-4DDB-9FB6-10134459E185",
+          "target_timerange": {
+            "start": 72366667,
+            "duration": 158333
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 158333
+          },
+          "track_render_index": 2,
+          "render_index": 200,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        },
+        {
+          "id": "A5A6E1CF-9E94-41DD-B1F7-7E1983E2B10A",
+          "material_id": "82ADA154-51A5-4A02-A96E-35B7BDEF17C9",
+          "target_timerange": {
+            "start": 76066667,
+            "duration": 391666
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 391666
+          },
+          "track_render_index": 2,
+          "render_index": 200,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        },
+        {
+          "id": "7E89ED2D-E52B-40AA-B04D-806623D09D98",
+          "material_id": "419C42FC-E032-4149-B909-BA368669AB2E",
+          "target_timerange": {
+            "start": 83866667,
+            "duration": 458333
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 458333
+          },
+          "track_render_index": 2,
+          "render_index": 200,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        }
+      ],
+      "type": "audio"
+    },
+    {
+      "attribute": 0,
+      "flag": 0,
+      "id": "31D9775C-A7EE-4FB9-97CE-12B8E1F3DE09",
+      "is_default_name": false,
+      "name": "02 花字 · 打字机 · 2",
+      "segments": [
+        {
+          "id": "DF3802AE-DAC5-4790-8767-04C81CE3335D",
+          "material_id": "1D6FC90E-7392-4299-B4CF-64F83745EE10",
+          "target_timerange": {
+            "start": 31966667,
+            "duration": 458333
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 458333
+          },
+          "track_render_index": 3,
+          "render_index": 300,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        }
+      ],
+      "type": "audio"
+    },
+    {
+      "attribute": 0,
+      "flag": 0,
+      "id": "C6ED495F-00AF-4C7D-BA2A-9F32F71D1661",
+      "is_default_name": false,
+      "name": "03 入画 · 刷声",
+      "segments": [
+        {
+          "id": "7C7C3297-87B2-45D7-B043-E40436713086",
+          "material_id": "DCDA64AA-FAB0-49EE-A7ED-1A3CBA0415D3",
+          "target_timerange": {
+            "start": 266667,
+            "duration": 280000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 280000
+          },
+          "track_render_index": 4,
+          "render_index": 400,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        },
+        {
+          "id": "09B37917-DD18-4D38-812C-CFA2BC4DE313",
+          "material_id": "F167E318-7F21-41D5-9A21-CEE1D4C86FCE",
+          "target_timerange": {
+            "start": 10333333,
+            "duration": 266667
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 266667
+          },
+          "track_render_index": 4,
+          "render_index": 400,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        },
+        {
+          "id": "A7EFD0D8-817F-46BB-BD7E-4896A0DA8281",
+          "material_id": "E6663C90-6834-47B0-8BC8-9B2CD13C7A17",
+          "target_timerange": {
+            "start": 16366667,
+            "duration": 200000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 200000
+          },
+          "track_render_index": 4,
+          "render_index": 400,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        },
+        {
+          "id": "4F65FA37-7710-4202-A4F5-D516276141BA",
+          "material_id": "84A1ACF0-FF45-46D9-9E87-7A5480B17A9D",
+          "target_timerange": {
+            "start": 18866667,
+            "duration": 200000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 200000
+          },
+          "track_render_index": 4,
+          "render_index": 400,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        },
+        {
+          "id": "6CF8968A-498F-433A-A519-96E2667835E9",
+          "material_id": "99AF4675-4599-4794-AA13-34F29ED67E2C",
+          "target_timerange": {
+            "start": 21400000,
+            "duration": 233333
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 233333
+          },
+          "track_render_index": 4,
+          "render_index": 400,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        },
+        {
+          "id": "B742A322-346F-4544-99F0-F96E78F88EB4",
+          "material_id": "EC6D444F-A1D6-4290-8A7C-1B6DD8F61C2C",
+          "target_timerange": {
+            "start": 25533333,
+            "duration": 233334
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 233334
+          },
+          "track_render_index": 4,
+          "render_index": 400,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        },
+        {
+          "id": "77561C20-EB8A-4015-A1BF-B831F9C123CD",
+          "material_id": "924CFA6B-2DF7-4FE8-B167-FA0492E296C1",
+          "target_timerange": {
+            "start": 31933333,
+            "duration": 200000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 200000
+          },
+          "track_render_index": 4,
+          "render_index": 400,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        },
+        {
+          "id": "E3E46383-7ABE-4E45-9111-5F79F2ABD658",
+          "material_id": "9353C842-71E2-489B-A113-45EFB86C55B9",
+          "target_timerange": {
+            "start": 35833333,
+            "duration": 233334
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 233334
+          },
+          "track_render_index": 4,
+          "render_index": 400,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        },
+        {
+          "id": "A37AAF4A-3EC2-4E5C-B1AE-430D0BDEB4B1",
+          "material_id": "9E808654-8008-40B1-86EF-229FE5966941",
+          "target_timerange": {
+            "start": 45900000,
+            "duration": 170000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 170000
+          },
+          "track_render_index": 4,
+          "render_index": 400,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        },
+        {
+          "id": "68A1F072-82A7-4581-8FFC-4CFB9167C24B",
+          "material_id": "5A11269B-2707-4AD3-9969-F1508D224426",
+          "target_timerange": {
+            "start": 57333333,
+            "duration": 233334
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 233334
+          },
+          "track_render_index": 4,
+          "render_index": 400,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        },
+        {
+          "id": "3CE29FBE-BB93-4C4F-98C2-E05691F17310",
+          "material_id": "3784099E-6593-4A15-AAFC-F60862092987",
+          "target_timerange": {
+            "start": 78200000,
+            "duration": 200000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 200000
+          },
+          "track_render_index": 4,
+          "render_index": 400,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        },
+        {
+          "id": "EA15D79D-6C6D-4AD0-9475-9F094D4C163E",
+          "material_id": "17BC2A40-2DA6-48B7-A7A1-EB3B33B646AB",
+          "target_timerange": {
+            "start": 81333333,
+            "duration": 200000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 200000
+          },
+          "track_render_index": 4,
+          "render_index": 400,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        }
+      ],
+      "type": "audio"
+    },
+    {
+      "attribute": 0,
+      "flag": 0,
+      "id": "645FCE5F-8CD7-4705-8E04-CC5EDD2F570C",
+      "is_default_name": false,
+      "name": "04 出画 · 刷声",
+      "segments": [
+        {
+          "id": "E58316D9-6435-42DE-B77C-3BB16E02E0BA",
+          "material_id": "205A9A2B-9DDF-4A09-9E9C-B78011438E89",
+          "target_timerange": {
+            "start": 71066667,
+            "duration": 360000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 360000
+          },
+          "track_render_index": 5,
+          "render_index": 500,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        }
+      ],
+      "type": "audio"
+    },
+    {
+      "attribute": 0,
+      "flag": 0,
+      "id": "FED75247-4EDD-4484-B623-47ED7F7574FB",
+      "is_default_name": false,
+      "name": "05 互动 · 动作与机械声",
+      "segments": [
+        {
+          "id": "41A0DD2B-42B0-487A-8DE6-7827093A9A3E",
+          "material_id": "70E6EFDA-AFE5-487C-91FB-9332DA3F306F",
+          "target_timerange": {
+            "start": 866667,
+            "duration": 270000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 270000
+          },
+          "track_render_index": 6,
+          "render_index": 600,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        },
+        {
+          "id": "BB435BB0-FF9E-48EE-8A9F-8D2BB6575873",
+          "material_id": "301A4863-6E17-4F8A-868D-9A67DE6EF35F",
+          "target_timerange": {
+            "start": 2033333,
+            "duration": 550000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 550000
+          },
+          "track_render_index": 6,
+          "render_index": 600,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        },
+        {
+          "id": "17AD4EE5-FFE6-447E-A678-6CDDC41E0885",
+          "material_id": "B1087B83-6DFD-4856-9928-6711C4AD70FD",
+          "target_timerange": {
+            "start": 2700000,
+            "duration": 290000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 290000
+          },
+          "track_render_index": 6,
+          "render_index": 600,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        },
+        {
+          "id": "5058CFCF-5970-4A13-9670-367265D1727D",
+          "material_id": "29ED5FE4-38D9-4926-90F7-4774F5EE240C",
+          "target_timerange": {
+            "start": 7900000,
+            "duration": 300000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 300000
+          },
+          "track_render_index": 6,
+          "render_index": 600,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        },
+        {
+          "id": "047DEDCD-C5E2-436B-B0C2-584FC4FDD1FA",
+          "material_id": "0D013993-AC0E-41CB-9315-C27B6419E140",
+          "target_timerange": {
+            "start": 14000000,
+            "duration": 210000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 210000
+          },
+          "track_render_index": 6,
+          "render_index": 600,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        },
+        {
+          "id": "8BD5F5D7-56C1-46D7-A5A3-30F8CEB9042B",
+          "material_id": "590D0182-D25C-4617-813E-AE751CD5D303",
+          "target_timerange": {
+            "start": 44566667,
+            "duration": 200000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 200000
+          },
+          "track_render_index": 6,
+          "render_index": 600,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        },
+        {
+          "id": "1059D7B9-34AA-43D6-8463-7EA8FF4AA228",
+          "material_id": "182451D8-FBDE-4D69-A739-87247E93B1FA",
+          "target_timerange": {
+            "start": 55733333,
+            "duration": 1650000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 1650000
+          },
+          "track_render_index": 6,
+          "render_index": 600,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        },
+        {
+          "id": "8187B692-D8E1-4D72-AB77-B3663B470DB8",
+          "material_id": "5A278E8E-4BEA-480E-8862-9F63F3614DF6",
+          "target_timerange": {
+            "start": 57533333,
+            "duration": 240000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 240000
+          },
+          "track_render_index": 6,
+          "render_index": 600,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        },
+        {
+          "id": "BD62118F-1DED-462E-9358-58DCB792787F",
+          "material_id": "3074E56F-C77B-45B5-A2C9-4D27DF973F3D",
+          "target_timerange": {
+            "start": 58633333,
+            "duration": 820000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 820000
+          },
+          "track_render_index": 6,
+          "render_index": 600,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        },
+        {
+          "id": "80884E93-59D7-4434-B261-253D0CC37682",
+          "material_id": "9EFFA017-82A6-4C9E-A647-33412674E182",
+          "target_timerange": {
+            "start": 78400000,
+            "duration": 160000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 160000
+          },
+          "track_render_index": 6,
+          "render_index": 600,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        },
+        {
+          "id": "0758F9B2-4418-41AF-ABAF-C08236702BDC",
+          "material_id": "7DF5F08C-1416-4939-9EF9-49392D7FDCD5",
+          "target_timerange": {
+            "start": 84500000,
+            "duration": 560000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 560000
+          },
+          "track_render_index": 6,
+          "render_index": 600,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        },
+        {
+          "id": "F0057524-9F33-405A-9270-ED7204CDDCB3",
+          "material_id": "DCAB18CB-62FC-4ACC-A306-8B57B3705321",
+          "target_timerange": {
+            "start": 85100000,
+            "duration": 240000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 240000
+          },
+          "track_render_index": 6,
+          "render_index": 600,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        }
+      ],
+      "type": "audio"
+    },
+    {
+      "attribute": 0,
+      "flag": 0,
+      "id": "3A6EB608-C218-427F-984F-2C8FC5C65069",
+      "is_default_name": false,
+      "name": "06 环境 · 实景声",
+      "segments": [
+        {
+          "id": "712FA2C4-3E8D-4299-B3B1-C921B4F70283",
+          "material_id": "4515FF05-F4F0-475F-8ED4-4ABB4A69306A",
+          "target_timerange": {
+            "start": 41600000,
+            "duration": 2966667
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 2966667
+          },
+          "track_render_index": 7,
+          "render_index": 700,
+          "track_attribute": 0,
+          "visible": true,
+          "speed": 1.0,
+          "reverse": false,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "extra_material_refs": [],
+          "keyframe_refs": [],
+          "common_keyframes": [],
+          "enable_adjust": true,
+          "enable_lut": true
+        }
+      ],
+      "type": "audio"
+    }
+  ],
+  "update_time": 1796725263380210,
+  "version": 360000
+}

@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "account": "revlmp",
+  "catalog_label": "蓝帽语义参考库",
+  "categories": [
+    {
+      "id": "engine_config",
+      "label": "发动机组合铭牌",
+      "group": "规格与成绩"
+    },
+    {
+      "id": "power_wheel",
+      "label": "轮上功率成绩卡",
+      "group": "规格与成绩"
+    },
+    {
+      "id": "power_factory",
+      "label": "原厂额定马力标签",
+      "group": "规格与成绩"
+    },
+    {
+      "id": "engine_displacement",
+      "label": "缸体与总排量",
+      "group": "部件与原理"
+    },
+    {
+      "id": "drivetrain_layout",
+      "label": "驱动布局示意",
+      "group": "部件与原理"
+    },
+    {
+      "id": "ip_vehicle_motion",
+      "label": "蓝帽人物与车辆同场动作",
+      "group": "人物与动态"
+    },
+    {
+      "id": "ride_height_levels",
+      "label": "悬架高度档位",
+      "group": "部件与原理"
+    },
+    {
+      "id": "seat_material",
+      "label": "座椅材质与造型",
+      "group": "座舱与人机"
+    },
+    {
+      "id": "price_used",
+      "label": "二手车源价格吊牌",
+      "group": "二手车源价格"
+    },
+    {
+      "id": "vehicle_weight",
+      "label": "整车重量参考卡",
+      "group": "规格与成绩"
+    },
+    {
+      "id": "utility_scene",
+      "label": "日常用车情境",
+      "group": "实景与使用情境"
+    },
+    {
+      "id": "engine_bay",
+      "label": "开盖整车展示",
+      "group": "整车与车身"
+    },
+    {
+      "id": "vehicle_side",
+      "label": "标准整车侧影",
+      "group": "整车与车身"
+    },
+    {
+      "id": "seat_count",
+      "label": "座位数与座舱布局",
+      "group": "座舱与人机"
+    },
+    {
+      "id": "chassis_overview",
+      "label": "底盘与越野功能总览",
+      "group": "部件与原理"
+    },
+    {
+      "id": "factory_scene",
+      "label": "车辆与工厂语境",
+      "group": "实景与使用情境"
+    },
+    {
+      "id": "transfer_case",
+      "label": "分动箱部件",
+      "group": "部件与原理"
+    },
+    {
+      "id": "turbo_part",
+      "label": "单个涡轮增压器",
+      "group": "部件与原理"
+    },
+    {
+      "id": "manual_gearbox",
+      "label": "手动变速箱与挡位",
+      "group": "座舱与人机"
+    }
+  ],
+  "entries": [
+    {
+      "id": "blue14-grade",
+      "name": "原厂额定功率",
+      "category_id": "power_factory",
+      "path": "images/grade.webp",
+      "kind": "image",
+      "meaning": "原厂额定功率",
+      "style": "银色切角横幅，数字与单位连续排列。",
+      "guidance": "使用本期需求表的车型、数值、单位和条件。",
+      "exclusions": "",
+      "visible_text": "255 PS",
+      "group": "规格与成绩",
+      "width": 1350,
+      "height": 295,
+      "source_sha256": "9a3ed6481e0002f70f2ad47672a425a53ae59341f6a895ce4379c083b4bc9203"
+    },
+    {
+      "id": "blue14-rwd",
+      "name": "后驱布局",
+      "category_id": "drivetrain_layout",
+      "path": "images/rwd.webp",
+      "kind": "image",
+      "meaning": "后驱布局",
+      "style": "竖向金属俯视卡，两只驱动轮单独着色。",
+      "guidance": "使用本期需求表的车型、数值、单位和条件。",
+      "exclusions": "",
+      "visible_text": "RWD",
+      "group": "部件与原理",
+      "width": 733,
+      "height": 1350,
+      "source_sha256": "5bbc780fe0054bc7c8831996041bf4f67e6bf4e1a07192f8255c348afcf13f83"
+    },
+    {
+      "id": "blue14-manual",
+      "name": "六速手动变速箱",
+      "category_id": "manual_gearbox",
+      "path": "images/manual.webp",
+      "kind": "image",
+      "meaning": "六速手动变速箱",
+      "style": "银色边框，红色标题，实物挡杆位于中央。",
+      "guidance": "使用本期需求表的车型、数值、单位和条件。",
+      "exclusions": "",
+      "visible_text": "6-SPEED MANUAL",
+      "group": "座舱与人机",
+      "width": 863,
+      "height": 1350,
+      "source_sha256": "070875034b8cbd52501a9b55625cb94ccb82bcc67fad73e61d4895b239cb1def"
+    },
+    {
+      "id": "blue14-layout",
+      "name": "双座布局",
+      "category_id": "seat_count",
+      "path": "images/layout.webp",
+      "kind": "image",
+      "meaning": "双座布局",
+      "style": "金属切角卡，俯视车身让座椅数量可辨。",
+      "guidance": "使用本期需求表的车型、数值、单位和条件。",
+      "exclusions": "",
+      "visible_text": "2 SEATS",
+      "group": "座舱与人机",
+      "width": 849,
+      "height": 1350,
+      "source_sha256": "a92b219e18db5d445b2a4d4678a0752801a0d21fcd3c402070f5a53b09f576a6"
+    }
+  ]
+}

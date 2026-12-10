@@ -1,0 +1,9 @@
+* text=auto
+*.py text eol=lf
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+*.ttf binary
+*.webp binary
+*.png binary
+*.mp4 binary
+*.mp3 binary
