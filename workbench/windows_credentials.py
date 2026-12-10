@@ -4,8 +4,9 @@ from ctypes import wintypes
 
 
 TARGETS = {
-    "director": "BlueHatWorkbench/OpenAI-Director",
-    "toookens": "BlueHatWorkbench/Toookens-Assets",
+    "director": "RedHatWorkbench/OpenAI-Director",
+    "toookens": "RedHatWorkbench/Toookens-Assets",
+    "elevenlabs": "RedHatWorkbench/ElevenLabs-Skyler",
 }
 CRED_TYPE_GENERIC = 1
 CRED_PERSIST_LOCAL_MACHINE = 2

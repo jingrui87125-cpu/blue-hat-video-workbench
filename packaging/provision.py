@@ -1,4 +1,4 @@
-"""Install pinned, upstream runtime components into the new Blue Hat application directory."""
+"""Install pinned upstream runtime components into the new Red Hat application directory."""
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path, PurePosixPath
 import hashlib
@@ -6,7 +6,6 @@ import json
 import os
 import shutil
 import sys
-import tarfile
 import tempfile
 import time
 import urllib.request
@@ -31,7 +30,7 @@ def download_release(item, destination):
         end = min(start + chunk, size) - 1
         for attempt in range(4):
             request = urllib.request.Request(item["url"],
-                     headers={"User-Agent": "BlueHatWorkbench/1", "Accept-Encoding": "identity", "Range": f"bytes={start}-{end}"})
+                     headers={"User-Agent": "RedHatWorkbench/1", "Accept-Encoding": "identity", "Range": f"bytes={start}-{end}"})
             try:
                 with urllib.request.urlopen(request, timeout=35) as response:
                     if response.status != 206 or response.headers.get("Content-Range") != f"bytes {start}-{end}/{size}":
@@ -53,7 +52,7 @@ def download_release(item, destination):
 
 
 def download_stream(url, dest):
-    request = urllib.request.Request(url, headers={"User-Agent": "BlueHatWorkbench/1"})
+    request = urllib.request.Request(url, headers={"User-Agent": "RedHatWorkbench/1"})
     with urllib.request.urlopen(request, timeout=60) as response, dest.open("wb") as out:
         shutil.copyfileobj(response, out, length=1024 * 1024)
 
@@ -114,21 +113,6 @@ def unpack_zip(archive, root, wheel=False):
                 shutil.copyfileobj(source, output)
 
 
-def install_model(archive, dest):
-    dest.mkdir(parents=True, exist_ok=True)
-    needed = {"model.int8.onnx", "voices.bin", "tokens.txt", "lexicon-us-en.txt", "LICENSE", "README.md"}
-    found = set()
-    with tarfile.open(archive, "r|bz2") as source:
-        for entry in source:
-            parent, _, name = entry.name.lstrip("./").partition("/")
-            if parent == "kokoro-int8-multi-lang-v1_0" and name in needed and entry.isfile():
-                with source.extractfile(entry) as inp, (dest / name).open("wb") as out:
-                    shutil.copyfileobj(inp, out)
-                found.add(name)
-    if found != needed:
-        raise ValueError("Incomplete offline voice: " + str(sorted(needed - found)))
-
-
 def has_shotcut(path):
     return all((path / exe).is_file() for exe in ("melt.exe", "ffmpeg.exe", "ffprobe.exe"))
 
@@ -138,7 +122,7 @@ def install_shotcut(target, cache):
                   for k in ("LOCALAPPDATA", "ProgramFiles") if os.environ.get(k)]
     if os.environ.get("SHOTCUT_HOME"):
         candidates.insert(0, Path(os.environ["SHOTCUT_HOME"]))
-    if os.environ.get("BLUEHAT_FORCE_PORTABLE_SHOTCUT") != "1":
+    if os.environ.get("REDHAT_FORCE_PORTABLE_SHOTCUT") != "1":
         for candidate in candidates:
             if has_shotcut(candidate):
                 return candidate.resolve()
@@ -151,11 +135,9 @@ def install(target, cache):
     wheels = LOCK["windows_wheels"]
     with ThreadPoolExecutor(max_workers=5) as executor:
         jobs = [executor.submit(fetch, wheel, cache / "wheels") for wheel in wheels]
-        voice = executor.submit(fetch, LOCK["voice"], cache)
         shotcut = executor.submit(install_shotcut, target, cache)
         for result in jobs:
             unpack_zip(result.result(), target / "python/site", wheel=True)
-        install_model(voice.result(), target / "voice/model")
         renderer = shotcut.result()
     (target / "shotcut-path.txt").write_text(str(renderer), encoding="utf8")
     print("Runtime ready", flush=True)

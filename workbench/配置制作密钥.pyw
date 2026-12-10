@@ -5,17 +5,18 @@ from tkinter import ttk
 from windows_credentials import read_key, write_key
 
 
-FIELDS = (("director", "OpenAI 导演与审片", "DIRECTOR_OPENAI_API_KEY"),
+FIELDS = (("elevenlabs", "ElevenLabs Skyler 英文配音", "ELEVENLABS_API_KEY"),
+          ("director", "OpenAI 导演与审片", "DIRECTOR_OPENAI_API_KEY"),
           ("toookens", "Toookens 素材与表情生成", "TOOOKENS_API_KEY"))
 
 
 def main():
     root = tk.Tk()
-    root.title("社媒视频工作台 · 制作密钥")
+    root.title("红帽视频工作台 · 制作密钥")
     root.resizable(False, False)
     panel = ttk.Frame(root, padding=22)
     panel.grid(sticky="nsew")
-    ttk.Label(panel, text="配置制作密钥", font=("Microsoft YaHei UI", 14, "bold")).grid(
+    ttk.Label(panel, text="配置红帽制作密钥", font=("Microsoft YaHei UI", 14, "bold")).grid(
         row=0, column=0, columnspan=2, sticky="w")
     ttk.Label(panel, text="密钥保存在当前 Windows 用户的凭据管理器。留空可保留现有设置。").grid(
         row=1, column=0, columnspan=2, sticky="w", pady=(6, 14))
@@ -38,9 +39,10 @@ def main():
         entry.grid(row=row+1, column=0, columnspan=2, sticky="ew", pady=(4, 13))
         entries[service] = entry
 
+    footer_row = 2 + len(FIELDS) * 2
     feedback = tk.StringVar()
     ttk.Label(panel, textvariable=feedback, wraplength=420).grid(
-        row=6, column=0, columnspan=2, sticky="w")
+        row=footer_row, column=0, columnspan=2, sticky="w")
 
     def save():
         wrote = []
@@ -61,12 +63,12 @@ def main():
         feedback.set("；".join(wrote) if wrote else "请填写需要保存的密钥。")
 
     actions = ttk.Frame(panel)
-    actions.grid(row=7, column=0, columnspan=2, sticky="e", pady=(12, 0))
+    actions.grid(row=footer_row + 1, column=0, columnspan=2, sticky="e", pady=(12, 0))
     ttk.Button(actions, text="关闭", command=root.destroy).pack(side="left", padx=(0, 8))
     ttk.Button(actions, text="保存到本机", command=save).pack(side="left")
     root.bind("<Return>", lambda event: save())
     root.bind("<Escape>", lambda event: root.destroy())
-    entries["director"].focus_set()
+    entries["elevenlabs"].focus_set()
     root.mainloop()
 
 

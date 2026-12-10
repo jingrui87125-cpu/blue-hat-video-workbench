@@ -714,6 +714,9 @@ function jianyingDelivery(id,job) {
   if(job.status==="completed" && job.jianying_format==="jypack" && /^[1-9][0-9]{0,18}$/.test(job.jianying_run||""))
     return {url:base+"jianying/"+job.jianying_run+"/draft.jypack",label:"下载剪映原生草稿 .jypack",
       hint:"本轮已在剪映中核对。双击下载的 .jypack，剪映会导入草稿并打开时间线。"};
+  if(job.status==="completed" && job.jianying_format==="jypack_auto" && /^[1-9][0-9]{0,18}$/.test(job.jianying_run||""))
+    return {url:base+"jianying-portable/"+job.jianying_run+"/draft.jypack",label:"下载剪映 .jypack（花字可编辑）",
+      hint:"打包完成后双击 .jypack 导入剪映。人物、花字、字幕和音频按轨道编辑。"};
   return {url:base+"jianying.zip",label:"下载可编辑草稿 ZIP",
     hint:"完整解压 ZIP → 双击「一键安装并打开剪映.cmd」→ 在剪映首页的本地草稿中打开本期。要备份含素材的原生包，在剪映首页右键对应的草稿卡片，选择「备份至本地」→「备份草稿及素材」→「保存」。"};
 }
@@ -729,14 +732,14 @@ async function loadAccounts() {
   try {
     const data=await api("/api/account-presets");
     for (const preset of data.presets || []) {
-      if (!["torqlyncars","revlmp"].includes(preset.id)) continue;
+      if (preset.id!=="torqlyncars") continue;
       accounts.set(preset.id,preset);
       $("account-preset").add(new Option(preset.label,preset.id));
     }
     if(!accounts.size) throw new Error("未找到运营账号预设。");
     try {
       const saved=localStorage.getItem("workbench.lastAccount");
-      const previous=accounts.has(saved) ? saved : "revlmp";
+      const previous=accounts.has(saved) ? saved : "torqlyncars";
       if(accounts.has(previous)) {
         $("account-preset").value=previous;
         lastAccount=previous;

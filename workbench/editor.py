@@ -16,6 +16,7 @@ from mobile_stage import mobile_stage
 from fx_beds import create_location_clips
 from episode_audio import episode_seed, music_track
 from import_script import titles_disabled
+from red_visuals import is_launch, launch_simulation, simulation_marker, trim_visual_flashes
 
 def tokens(s):
     return re.findall(r"[a-z0-9]+",s.lower().replace("’","'"))
@@ -194,6 +195,28 @@ def plan_titles(scene, words, a, b):
             auto_count+=1
     return sorted(accepted,key=lambda t:t['start'])
 
+def launch_headlines(slots,timed,scene,scene_end):
+    if scene.get('headline_mode')=='off' or titles_disabled((scene.get('raw') or {}).get('titles','')):
+        return slots
+    launch=next(((start,timed[i+1][0] if i+1<len(timed) else scene_end)
+                 for i,(start,_,cue) in enumerate(timed) if is_launch(cue)),None)
+    if launch is None:
+        return slots
+    start,end=launch
+    placeholders={'illustration','simulation','demo'}
+    overlapping=[t for t in slots if t['start']<end and t['end']>start]
+    authored={s.strip().casefold() for s in scene.get('titles',())}
+    authored.update(str(beat.get('label','')).strip().casefold()
+                    for beat in (scene.get('headline_beats') or ()) if isinstance(beat,dict))
+    meaningful=[title for title in overlapping if title['label'].strip().casefold() in authored-placeholders]
+    if meaningful:
+        return [title for title in slots if title not in overlapping or title in meaningful]
+    retained=[title for title in slots if title not in overlapping]
+    if end-start>=_reading_frames('FAILED LAUNCH'):
+        retained.append(dict(start=start,end=end,label='FAILED LAUNCH',style='C',qualifier=None,metal=False))
+    return sorted(retained,key=lambda title:title['start'])
+
+
 def titles_for_cues(slots,timed,scene_end):
     burned={text.strip().casefold() for _,_,cue in timed for text in cue.get('burned_labels',[])}
     if burned:
@@ -361,29 +384,51 @@ def assemble(script,words,narration,index_path,output,*,presentation=None):
     doc=script['scenes'];border=[0]+[round(words_by[s['id']][0]['start']*30) for s in doc[1:]]+[max(duration_frames(narration),round(words[-1]['end']*30))+15]
     overlays=[];scenes=[];title_slots=[];full_ranges=[];location_ranges=[];ambience=[];sound=[];idx=0
     resolve_vehicle_shots(rows,doc,asset_dir)
-    timelines=[timed_cues(rows[sc['id']]['cues'],words_by[sc['id']],*border[i:i+2],anchor)
-               for i,sc in enumerate(doc)]
+    account=(presentation or {}).get('account_preset')
+    red=account=='torqlyncars'
+    timelines=[]
+    for i,sc in enumerate(doc):
+        timed=timed_cues(rows[sc['id']]['cues'],words_by[sc['id']],*border[i:i+2],anchor)
+        if red:
+            if launch_simulation(sc):
+                for _,_,cue in timed:
+                    if cue.get('kind')=='full':
+                        cue['launch_simulation']=True
+            timed=trim_visual_flashes(timed,border[i+1])
+        timelines.append(timed)
     slots_by_scene = {}
     from torqlyn_opening import power_hook,badge as hook_badge,rect as hook_rect,badge_start
-    hook=power_hook(doc[0],(presentation or {}).get('account_preset'))
+    hook=power_hook(doc[0],account)
+    hook_at=None
     for i, sc in enumerate(doc):
         slots = plan_titles(sc, words_by[sc['id']], *border[i:i+2])
         if i==0 and hook:
             # The previous red-account episode holds the first performance badge above the vehicle.
             slots=[]
             first=timelines[0][0][2];first['torqlyn_power_hook']=True
+            hook_at=badge_start(first,words_by[sc['id']],border[0],value=hook)
             hook_roof=None
-            if (presentation or {}).get('vehicle'):
+            first_path=asset_dir/first['path']
+            vehicle=canonical_profile(first,first_path,asset_dir,sc)
+            if vehicle:
                 from brand_layout import trim_vehicle,brand_stack
-                img,xy,*_=brand_stack(trim_vehicle(presentation['vehicle']),max_car_width=846)
+                emblem=(first.get('brand') or {}).get('emblem')
+                badge_image=None
+                if emblem and (asset_dir/emblem).is_file():
+                    with Image.open(asset_dir/emblem) as image:
+                        badge_image=image.convert('RGBA')
+                img,xy,*_=brand_stack(trim_vehicle(vehicle),badge_image,max_car_width=846)
                 hook_roof=xy[1]+img.getchannel('A').getbbox()[1]
-            overlays.append(dict(track=6,start_frame=badge_start(first,words_by[sc['id']],border[0]),end_frame=border[1],path=str(hook_badge(hook,cache)),
-                                 rect=list(hook_rect(hook_roof)),custom_title=True,caption='片头成绩 · '+hook+' WHP'))
+            if hook_at<border[1]:
+                overlays.append(dict(track=6,start_frame=hook_at,end_frame=border[1],path=str(hook_badge(hook,cache)),
+                                     rect=list(hook_rect(hook_roof)),custom_title=True,caption='片头成绩 · '+hook+' WHP'))
         if i==len(doc)-1 and slots and slots[-1]['label'].rstrip().endswith(('?','？')):
             if re.search(r'定格|结尾|片尾|最终|hold|freeze',sc.get('visual',''),re.I):
                 slots[-1]['end']=border[-1]
         timed=timelines[i]
         slots=titles_for_cues(slots,timed,border[i+1])
+        if red:
+            slots=launch_headlines(slots,timed,sc,border[i+1])
         slots_by_scene[sc['id']] = slots
         title_slots.extend(slots)
     # Give one results card a full-width reflection. Later repetitions of the figure stay still.
@@ -403,7 +448,8 @@ def assemble(script,words,narration,index_path,output,*,presentation=None):
     first_cue=timelines[0][0][2]
     first_path=asset_dir/first_cue['path']
     if intro_stop:
-        badge_until=min((t['start'] for t in title_slots if t['start']<intro_stop),default=intro_stop)
+        badge_until=(hook_at if hook_at is not None else
+                     min((t['start'] for t in title_slots if t['start']<intro_stop),default=intro_stop))
         intro=opening_assets(first_cue,first_path,asset_dir,cache,doc[0],frames=intro_stop,badge_until=badge_until)
         if intro:
             intro_path,intro_rect=intro
@@ -449,6 +495,12 @@ def assemble(script,words,narration,index_path,output,*,presentation=None):
             identifier=path.stem;full=cue['kind']=='full'
             inset=(bool(re.search('下方固定|缩为|角落|画中画|inset',sc['visual'],re.I)) if full else False)
             shot=dict(start_frame=st,end_frame=ed,visual=sc['visual'],fullscreen=full,presenter_inset=inset)
+            if full and red and is_launch(cue):
+                shot['caption_y_offset']=550
+                labels={label.strip().casefold() for label in cue.get('burned_labels',())}
+                if not labels.intersection({'simulation','illustration'}):
+                    overlays.append(dict(track=7,start_frame=st,end_frame=ed,rect=[816,45,190,38],
+                                         path=str(simulation_marker(cache)),caption='示意标识 · SIMULATION'))
             if full and cue.get('motion_role')=='car' and any(
                 label.strip().casefold()=='closed course' for label in cue.get('burned_labels',[])
             ):
@@ -536,7 +588,7 @@ def assemble(script,words,narration,index_path,output,*,presentation=None):
     if typing:
         sound.append(dict(frame=0,track=16,path=str(typing),duration_frames=border[-1],
                           gain_db=0,fade_frames=0,caption='机械打字机 · 跟随花字'))
-    if seed is not None:
+    if seed is not None and not red:
         music=music_track(outdir/'媒体'/'配乐',border[-1],narration,seed)
         sound.append(dict(frame=0,track=13,path=str(music),duration_frames=border[-1],
                           gain_db=-6,fade_frames=0,caption='原创轻配乐'))

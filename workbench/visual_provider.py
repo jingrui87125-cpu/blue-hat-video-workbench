@@ -537,10 +537,14 @@ def ensure_visuals(script_dict,media_dir,*,references=None):
 def _ensure_visuals(script_dict,directory,references=None):
     scenes=script_dict["scenes"];manifest=directory/"assets.json"
     import red_dyno
-    dyno_plan=red_dyno.measure_rows(script_dict) if (references or {}).get('account_preset')=='torqlyncars' else {}
+    from red_visuals import launch_simulation
+    red=(references or {}).get('account_preset')=='torqlyncars'
+    dyno_plan=red_dyno.measure_rows(script_dict) if red else {}
     def scoped_cues(sc):
         if sc['id'] in dyno_plan:
             return [(anchor,'Dynojet wheel-power results','dyno') for anchor,_,_,_ in dyno_plan[sc['id']]]
+        if red and launch_simulation(sc):
+            return [(' '.join(tokens(sc['narration'])[:3]),sc['visual'],'full')]
         return visual_cues(sc)
     jobs=[(sc,i,*cue) for sc in scenes for i,cue in enumerate(scoped_cues(sc),1)]
     import blue_generation as blue
@@ -550,7 +554,7 @@ def _ensure_visuals(script_dict,directory,references=None):
         raise ValueError("本期项目与参考库快照的运营账号不一致，请核对项目资料。")
     requests={}
     if blue_refs:
-        sizes={int(sc["id"]):len(visual_cues(sc)) for sc in scenes}
+        sizes={int(sc["id"]):len(scoped_cues(sc)) for sc in scenes}
         for sc,i,_,desc,kind in jobs:
             row=int(sc["id"])
             requests[row,i]=blue.cue_request(sc,i,desc,kind,sizes[row],account=blue_refs.account)
@@ -559,6 +563,8 @@ def _ensure_visuals(script_dict,directory,references=None):
                   ((references or {}).get('performance_request') or {}).get('mode')=='local')
     visual_hash=signature([VERSION,VEHICLE_STYLE,GUIDES_VERSION,evidence(script_dict),scenes])
     if dyno_plan:visual_hash=signature([visual_hash,red_dyno.VERSION,dyno_plan])
+    if red and any(launch_simulation(sc) for sc in scenes):
+        visual_hash=signature([visual_hash,'red-single-launch-simulation-v1'])
     if blue_refs:
         visual_hash=signature([visual_hash,blue_refs.key,(references or {}).get("opening_style_category")])
     if local_camera:
@@ -658,7 +664,7 @@ def _ensure_visuals(script_dict,directory,references=None):
         else:
             prompt=("以参考车所示品牌和指定年款为准，只拍摄该制造商的一枚独立正面品牌车徽，"
                     "辨识度准确，保持该品牌的原始色彩、珐琅色块、金属边沿、凹凸和棚拍反射。"
-                    "不是车型或性能版本标，不加车辆或底座。车徽完全居中正对相机。"+studio+"\n"+sign)
+                    "只保留准确的车徽图形，无独立字标、车系文字、车辆或底座。车徽完全居中正对相机。"+studio+"\n"+sign)
             emblem=cached_generation(cache,"image2image",prompt,[f.replace("21:9","1:1") for f in flags],hero)
             stage_image(emblem,emblem_path,chroma,(900,900))
     groups=requested_groups(scenes,visual_cues)
@@ -723,6 +729,8 @@ def _ensure_visuals(script_dict,directory,references=None):
         meta={'anchor':anchor,'description':desc,'subject':role,'view':view,'kind':kind}
         if kind=='full':
             meta.update(subject='live', view='full')
+            if red and launch_simulation(scene):
+                meta.update(launch_simulation=True,motion_role='diagram')
         if first_approved and kind=='stage':
             shutil.copyfile(first_visual,dest)
             meta["style_reference"]=accepted
@@ -828,7 +836,7 @@ def _ensure_visuals(script_dict,directory,references=None):
                     render_keyframe_push(keyframe,output,frames)
                     os.replace(output,dest)
                 return row,dict(meta,path=dest.name,video_source='keyframe_push')
-            target=max(5,min(15,math.ceil(scene_duration(scene)/len(visual_cues(scene)))+1))
+            target=max(5,min(15,math.ceil(scene_duration(scene)/len(scoped_cues(scene)))+1))
             video_flags=["--model_version="+video_model,"--video_resolution=720p","--duration="+str(target)]
             if video_model!="seedance2.5":video_flags.append("--ratio=9:16")
             video=cached_generation(cache,"image2video",live+"连续同一镜头，轮胎运动、接地和物理速度自然。\n"+context,video_flags,keyframe)

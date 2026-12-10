@@ -407,7 +407,7 @@ def build_timeline(output_mlt, narration, words, scenes, overlays=(), sfx=None, 
         if index+1<len(word_rows):
             next_start=word_rows[index+1][0]
             stop=next_start if next_start-stop<=5 else min(next_start,stop)
-        else:
+        elif (presentation or {}).get('account_preset')!='torqlyncars':
             stop=length
         stop=min(length,max(start+1,stop))
         if start>=stop:

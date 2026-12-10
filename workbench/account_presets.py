@@ -14,8 +14,8 @@ from file_lock import file_lock
 # Flat corner colors sampled from regular (non-fullscreen) shots in two and three
 # archived episodes respectively. The blue preset uses the majority sample.
 STYLES = {
-    'revlmp': dict(label='蓝帽 · RevLMP', ip_policy='fixed', style_label='浅冷灰底 · 大写口播字幕',
-                   background_rgb=[236, 235, 240], caption_case='upper', reference_count=3),
+    'torqlyncars': dict(label='红帽 · Torqlyncars', ip_policy='flexible', style_label='暖灰底 · 保留口播大小写',
+                        background_rgb=[204, 197, 196], caption_case='source', reference_count=2),
 }
 SINGLE = ('front', 'performance_video')
 MULTI = ('poses', 'expressions', 'action_clips')

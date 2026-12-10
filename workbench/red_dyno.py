@@ -8,15 +8,33 @@ from pathlib import Path
 import numpy as np
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 
-VERSION='red-dyno-2-exact-word'
+VERSION='red-dyno-3-exact-pairs'
 HERE=Path(__file__).resolve().parent
 FONT=HERE/'assets/type/POPPINS-BLACKITALIC.TTF'
 SMALL=HERE/'assets/template/RobotoCondensed-Black.ttf'
-PAIR=re.compile(r'(?<![\d,.])(\d+(?:\.\d+)?)\s*PSI\s*(?:[·•/|,:：–—-]|at|@)+\s*(\d[\d,]*(?:\.\d+)?)\s*WHP\b',re.I)
+NUMBER=r'\d+(?:,\d{3})*(?:\.\d+)?'
+SEPARATOR=r'(?:\s+at\s+|\s*[·•/|,:：–—@-]\s*|\s+)'
+PAIR=re.compile(rf'(?<![\d,.])(?:(?P<pressure>{NUMBER})\s*PSI{SEPARATOR}(?P<power>{NUMBER})\s*WHP'
+                rf'|(?P<reverse_power>{NUMBER})\s*WHP{SEPARATOR}(?P<reverse_pressure>{NUMBER})\s*PSI)\b',re.I)
+
+
+def measure_pairs(labels):
+    return tuple(
+        (match['pressure'] or match['reverse_pressure'],match['power'] or match['reverse_power'])
+        for label in labels for match in PAIR.finditer(label)
+    )
+
+
+def number_anchor(value, narration):
+    key=value.replace(',','')
+    return next((m[0] for m in re.finditer(rf'(?<![\d,.]){NUMBER}(?!\d|[.,]\d)', narration)
+                 if m[0].replace(',','')==key),None)
+
+
 def measure_rows(script):
     last=();plan={}
     for s in script['scenes']:
-        pairs=tuple(p for label in s.get('titles',[]) for p in PAIR.findall(label))
+        pairs=measure_pairs(s.get('titles',[]))
         visual=s.get('visual','')
         follow=re.search(r'(?:三|3|两|二|2|各|多)\s*[檔档組组].{0,8}(?:並排|并排|并列|並列|同屏)',visual)
         begin=re.search(r'数[据據]卡|成[绩績]卡|测功卡|測功卡|dyno card',visual,re.I)
@@ -29,15 +47,15 @@ def measure_rows(script):
                 raise ValueError(f"第{s['id']}行要求并列测功成绩，但表内完整 PSI/WHP 配对数量不符。")
             out=[(s['narration'].split()[0],all_pairs,len(last),'table')]
             for idx,pair in enumerate(all_pairs[len(last):],len(last)+1):
-                m=re.search(r'(?<![\d,.])'+re.escape(pair[1])+r'(?![\d,.]\d)',s['narration'])
-                if not m:raise ValueError(f"第{s['id']}行未找到可对应的测功数字 {pair[1]}。")
-                anchor=s['narration'][m.start():m.end()].strip()
+                anchor=number_anchor(pair[1],s['narration'])
+                if not anchor:raise ValueError(f"第{s['id']}行未找到可对应的测功数字 {pair[1]}。")
                 out.append((anchor,all_pairs,idx,'table'))
             plan[s['id']]=out
         elif begin and len(pairs)==1 and re.search(r'dyno|测功|測功',s.get('narration','')+' '+visual,re.I):
-            if not re.search(r'(?<![\d,.])'+re.escape(pairs[0][1])+r'(?![\d,.]\d)',s['narration']):
+            anchor=number_anchor(pairs[0][1],s['narration'])
+            if not anchor:
                 raise ValueError(f"第{s['id']}行的测功成绩无法对应到本行口播。")
-            plan[s['id']]=[(s['narration'].split()[0],pairs,0,'solo'),(pairs[0][1],pairs,1,'solo')]
+            plan[s['id']]=[(s['narration'].split()[0],pairs,0,'solo'),(anchor,pairs,1,'solo')]
         last=pairs if s['id'] in plan else ()
     return plan
 
@@ -97,7 +115,7 @@ def badge(value,unit,condition=None):
 def render_badge(value,unit,path,condition=None):
     if not re.fullmatch(r'[\d,.]+\+?',str(value)) or unit not in ('WHP','HP','PS','MI'):raise ValueError('Unsupported badge text')
     path=Path(path);path.parent.mkdir(parents=True,exist_ok=True);badge(str(value),unit,condition).save(path);return path
-def render_stage(pairs,visible,layout,dest):
+def render_stage(pairs,visible,layout,dest,results_label='DYNO RESULTS'):
     im=Image.new('RGBA',(1840,840))
     if layout=='solo':
         # No historic dyno video was supplied. This is an explicitly marked illustration.
@@ -108,28 +126,33 @@ def render_stage(pairs,visible,layout,dest):
         else:
             ImageDraw.Draw(im).rounded_rectangle((492,156,1348,508),radius=38,fill=(30,30,33,255))
             text(im,'DYNO TEST',(516,235,808,163),True)
-        m=ImageDraw.Draw(im);m.rounded_rectangle((670,607,1170,716),radius=15,fill=(23,26,28,245))
-        text(im,'ILLUSTRATION',(690,625,460,65))
+        m=ImageDraw.Draw(im);m.rounded_rectangle((356,607,1484,716),radius=15,fill=(23,26,28,245))
+        text(im,results_label if visible else 'SIMULATION',(400,625,1040,65))
     else:
         n=len(pairs);w=round(1770/n);h=round(w*.55)
         for j,(pressure,power) in enumerate(pairs[:visible]):
             tile=badge(power,'WHP',pressure+' PSI').resize((w,h),Image.Resampling.LANCZOS)
             im.alpha_composite(tile,(36+j*w,round((840-h)/2)-44))
-        m=ImageDraw.Draw(im);m.rounded_rectangle((670,610,1170,712),radius=16,fill=(23,26,28,247))
-        text(im,'ILLUSTRATION',(690,628,460,61))
+        m=ImageDraw.Draw(im);m.rounded_rectangle((356,610,1484,712),radius=16,fill=(23,26,28,247))
+        text(im,results_label,(400,628,1040,61))
     im.resize((920,420),Image.Resampling.LANCZOS).save(dest)
 def emit_assets(script,destination):
     destination=Path(destination);destination.mkdir(parents=True,exist_ok=True);out={}
+    scenes={scene['id']:scene for scene in script['scenes']}
     for row,items in measure_rows(script).items():
+        scene=scenes[row]
+        attribution=' '.join([scene.get('narration',''),scene.get('visual',''),*scene.get('titles',())])
+        owner=bool(re.search(r'\bowner(?:[- ]+reported|\s+(?:said|says|logged|measured))|车主(?:报告|提供)|車主(?:報告|提供)',attribution,re.I))
+        label='OWNER-REPORTED DYNO RESULTS' if owner else 'DYNO RESULTS'
         cues=[]
         for i,(anchor,pairs,n,mode) in enumerate(items,1):
-            key=hashlib.sha256(json.dumps([VERSION,pairs,n,mode]).encode()).hexdigest()[:12]
+            key=hashlib.sha256(json.dumps([VERSION,pairs,n,mode,label]).encode()).hexdigest()[:12]
             file=destination/f'dyno_{row:02}_{i}_{key}.png'
-            render_stage(pairs,n,mode,file)
+            render_stage(pairs,n,mode,file,label)
             labels=[f'{p} PSI · {v} WHP' for p,v in pairs]
             cues.append(dict(anchor=anchor,description='Dynojet wheel-power results / '+', '.join(labels[:n]),
                              subject='dyno_measurement',view='spec',kind='stage',path=file.name,mobile_ready=True,keep_cut=True,
                              fixed_stage=True,motion_role='diagram',burned_labels=labels,dyno_visible=n,dyno_pairs=list(pairs[:n])))
-            if n and i>1:cues[-1]['exact_reveal_word']=pairs[n-1][1]
+            if n and i>1:cues[-1]['exact_reveal_word']=anchor
         out[row]=cues
     return out

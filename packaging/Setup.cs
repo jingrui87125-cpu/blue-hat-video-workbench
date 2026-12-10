@@ -56,7 +56,7 @@ internal static class Setup
     }
     static void Activate(string folder, string version)
     {
-        string start = Path.Combine(folder,"Start-BlueHat.cmd");
+        string start = Path.Combine(folder,"Start-RedHat.cmd");
         string temp = Path.Combine(folder,Guid.NewGuid().ToString("N")+".cmd");
         // Use only ASCII inside batch files. %~dp0 expands to the actual install directory.
         string relative = @"versions\" + Path.GetFileName(version);
@@ -72,14 +72,14 @@ internal static class Setup
             if(!Environment.Is64BitOperatingSystem) throw new PlatformNotSupportedException("需要 Windows x64。");
             Console.OutputEncoding = new UTF8Encoding(false);
             string local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-            string folder = Option(args,"--install-dir",Path.Combine(local,"Programs","BlueHatWorkbench"));
-            string cache = Option(args,"--cache-dir",Path.Combine(local,"BlueHatWorkbench","DownloadCache"));
+            string folder = Option(args,"--install-dir",Path.Combine(local,"Programs","RedHatWorkbench"));
+            string cache = Option(args,"--cache-dir",Path.Combine(local,"RedHatWorkbench","DownloadCache"));
             string version = Path.Combine(folder,"versions",DateTime.UtcNow.ToString("yyyyMMddHHmmss")+"-"+Guid.NewGuid().ToString("N").Substring(0,8));
-            using(var mutex=new Mutex(false,@"Local\BlueHatWorkbenchPublicSetup"))
+            using(var mutex=new Mutex(false,@"Local\RedHatWorkbenchPublicSetup"))
             {
                 bool held;
                 try { held=mutex.WaitOne(0); } catch(AbandonedMutexException) { held=true; }
-                if(!held) throw new IOException("另一项蓝帽安装任务正在运行。");
+                if(!held) throw new IOException("另一项红帽安装任务正在运行。");
                 bool activated = false;
                 bool created = false;
                 try
@@ -87,23 +87,23 @@ internal static class Setup
                     if(Directory.Exists(version)) throw new IOException("安装目录已经存在。");
                     Directory.CreateDirectory(version);
                     created = true;
-                    Console.WriteLine("正在安装蓝帽视频工作台。首次安装将下载经过校验的组件，请保持网络连接。");
+                    Console.WriteLine("正在安装红帽视频工作台。首次安装将下载经过校验的组件，请保持网络连接。");
                     Extract(version);
                     Python(version, Quote(Path.Combine(version,"packaging","provision.py"))+" "+Quote(cache));
                     Python(version, Quote(Path.Combine(version,"packaging","launch.py"))+" --check");
                     Activate(folder,version);
                     activated = true;
-                    string start = Path.Combine(folder,"Start-BlueHat.cmd");
+                    string start = Path.Combine(folder,"Start-RedHat.cmd");
                     if(!quiet)
                     {
                         string desktop=Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
-                        string menu=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs),"Blue Hat Workbench");
-                        Shortcut(desktop,"蓝帽视频工作台",start,"",true);
-                        Shortcut(menu,"蓝帽视频工作台",start,"",true);
-                        Shortcut(menu,"配置蓝帽制作密钥",start,"--keys",false);
-                        Process.Start(new ProcessStartInfo(Path.Combine(desktop,"蓝帽视频工作台.lnk")){UseShellExecute=true});
+                        string menu=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs),"Red Hat Video Workbench");
+                        Shortcut(desktop,"红帽视频工作台",start,"",true);
+                        Shortcut(menu,"红帽视频工作台",start,"",true);
+                        Shortcut(menu,"配置红帽制作密钥",start,"--keys",false);
+                        Process.Start(new ProcessStartInfo(Path.Combine(desktop,"红帽视频工作台.lnk")){UseShellExecute=true});
                     }
-                    Console.WriteLine("蓝帽工作台已安装。");
+                    Console.WriteLine("红帽工作台已安装。");
                 } finally {
                     if(created && !activated && Directory.Exists(version) && Directory.GetParent(version).FullName.Equals(Path.GetFullPath(Path.Combine(folder,"versions")),StringComparison.OrdinalIgnoreCase))
                     {

@@ -5,7 +5,7 @@ function Local-Asset([string]$value,[string]$folder) {
     if(!$value.StartsWith($start,[StringComparison]::Ordinal)){throw ('Unexpected '+$folder+' reference')}
     $name=$value.Substring($start.Length)
     if(!$name -or $name -ne [IO.Path]::GetFileName($name) -or $name -match '[:\\/]' -or $name -in @('.','..')){throw 'Invalid resource name'}
-    if($folder -eq 'Fonts' -and $name -notin @('RobotoCondensed-Black.ttf','Roboto-Black.ttf')){throw 'Unexpected font file'}
+    if($folder -eq 'Fonts' -and $name -notin @('RobotoCondensed-Black.ttf','Roboto-Black.ttf','POPPINS-BLACKITALIC.TTF')){throw 'Unexpected font file'}
     $file=Join-Path (Join-Path $root $folder) $name
     if(![IO.File]::Exists($file)){throw ('Missing media: '+$name)}
     return ($base+'/'+$folder+'/'+$name)

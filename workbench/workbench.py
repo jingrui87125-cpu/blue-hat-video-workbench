@@ -33,9 +33,10 @@ from account_presets import list_presets, apply_preset, commit_default_ip
 
 ROOT = Path(__file__).resolve().parent
 WEB = ROOT / "workbench_web"
-DEFAULT_PORT = 8914
-APP_ID = "bluehat-video-workbench"
-BUILD_LABEL = "蓝帽 RevLMP 2026.12.08.4 · 公开版"
+DEFAULT_PORT = 8925
+APP_ID = "redhat-video-workbench"
+ACCOUNT = "torqlyncars"
+BUILD_LABEL = "红帽 Torqlyncars 2026.12.10.1"
 MIB = 1024 * 1024
 MAX_UPLOAD = 96 * MIB
 FONTS = {
@@ -210,6 +211,9 @@ def unpack_upload(content_type, body, project):
             manifest[key].append(relative)
         else:
             manifest[key] = relative
+    if form.get("account_preset") not in (None, "", ACCOUNT):
+        raise ValueError("请选择红帽 Torqlyncars 预设。")
+    form["account_preset"] = ACCOUNT
     apply_preset(project, manifest, form)
     if not manifest.get("brief") or not manifest.get("front"):
         raise ValueError("请提供一份需求表和一张 IP 正面图。")
@@ -289,7 +293,7 @@ class Workbench(ThreadingHTTPServer):
         self.style_upload_slot = threading.BoundedSemaphore(1)
         self.export_slot = threading.BoundedSemaphore(1)
         self.editing_projects = set()
-        self.blue_assets = AssetJobs(self.projects)
+        self.red_assets = AssetJobs(self.projects, ACCOUNT)
 
         self.jobs = {}
         # The browser TTS provider uses one active voice/editor at a time.
@@ -322,6 +326,8 @@ class Workbench(ThreadingHTTPServer):
         data["jianying_format"]="none"
         if state.get("status") == "completed" and self.movie(project_id):
             data["jianying_format"]="zip"
+            if state.get("started_ns"):
+                data.update(jianying_format="jypack_auto",jianying_run=str(state["started_ns"]))
             if jianying_native.verified(self.projects/project_id,state):
                 data.update(jianying_format="jypack",jianying_run=str(state["started_ns"]))
         elif state.get("status") in ("needs_review","failed") and self.candidate(project_id,state):
@@ -572,12 +578,12 @@ class Handler(BaseHTTPRequestHandler):
         if not self.local_request():
             return self.json(403, {"error":"请使用本机工作台地址。"})
         url = urlsplit(self.path).path
-        if url.startswith(("/api/red-assets", "/red-assets", "/api/account-presets/torqlyncars/")):
+        if url.startswith(("/api/blue-assets", "/blue-assets", "/api/account-presets/revlmp/")):
             return self.json(404, {"error":"未找到此操作。"})
-        acct="revlmp"
+        acct=ACCOUNT
         route=f"/api/account-presets/{acct}/style-library"
-        color="red" if url.startswith(("/api/red-assets","/red-assets")) else "blue"
-        jobs=self.server.red_assets if color=="red" else self.server.blue_assets
+        color="red"
+        jobs=self.server.red_assets
         if url == "/style_library.js":
             return self.file(WEB/"style_library.js", "text/javascript; charset=utf-8")
         if url == route:
@@ -652,6 +658,9 @@ class Handler(BaseHTTPRequestHandler):
         native=re.fullmatch(rf"/projects/({PROJECT_ID})/jianying/([1-9][0-9]{{0,18}})/draft\.jypack", url)
         if native:
             return self.editing_draft(native[1],native_run=int(native[2]))
+        portable = re.fullmatch(rf"/projects/({PROJECT_ID})/jianying-portable/([1-9][0-9]{{0,18}})/draft\.jypack", url)
+        if portable:
+            return self.editing_draft(portable[1], native_run=int(portable[2]), portable=True)
         asset = re.fullmatch(rf"/projects/({PROJECT_ID})/(preview\.png|download\.png|movie\.mp4|candidate\.mp4)",url)
         if asset:
             project, target = asset.groups()
@@ -673,7 +682,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.file(directory/"preview.png","image/png",name)
         self.json(404, {"error":"未找到此资源。"})
 
-    def editing_draft(self, project_id, native_run=None):
+    def editing_draft(self, project_id, native_run=None, *, portable=False):
         from jianying_export import export_project
         try:
             project = self.server.project_folder(project_id)
@@ -691,9 +700,9 @@ class Handler(BaseHTTPRequestHandler):
                 if project_id in self.server.editing_projects:
                     return self.json(409, {"error": "正在导出这个项目。"})
                 self.server.editing_projects.add(project_id)
-            if native_run is not None:
-                if state.get("status")!="completed" or state.get("started_ns")!=native_run:
-                    return self.json(409,{"error":"此下载不属于当前已完成的制作，请刷新项目获取本轮草稿。"})
+            if native_run is not None and (status != "completed" or state.get("started_ns") != native_run):
+                return self.json(409, {"error":"此下载不属于当前已完成的制作，请刷新项目获取本轮草稿。"})
+            if native_run is not None and not portable:
                 result=jianying_native.verified(project,state)
                 if not result:
                     return self.json(409,{"error":"这次制作没有已核验的原生包。请刷新项目并下载可编辑 ZIP。"})
@@ -718,10 +727,16 @@ class Handler(BaseHTTPRequestHandler):
                 output = Path(tmp) / "draft.zip"
                 export_project(project, output)
                 name = library_metadata(project).get("name") or project.name
-                self.file(output, "application/zip", safe_name(name) + "_剪映草稿.zip")
+                if portable:
+                    from blue14_portable import export_backup
+                    draft = export_backup(output, Path(tmp) / "draft.jypack",
+                                          (project/"preview.png") if (project/"preview.png").is_file() else None)
+                    self.file(draft, jianying_native.MIME, safe_name(name) + "_剪映可编辑草稿.jypack")
+                else:
+                    self.file(output, "application/zip", safe_name(name) + "_剪映草稿.zip")
         except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
             return
-        except (ValueError, OSError, KeyError, RuntimeError, zipfile.BadZipFile) as exc:
+        except (ValueError, OSError, KeyError, RuntimeError, zipfile.BadZipFile, zipfile.LargeZipFile) as exc:
             return self.json(422, {"error": str(exc)})
         finally:
             with self.server.guard:
@@ -744,12 +759,12 @@ class Handler(BaseHTTPRequestHandler):
             return self.json(403, {"error":"请从本机工作台提交。"})
         try:
             url = urlsplit(self.path).path
-            if url.startswith(("/api/red-assets", "/red-assets", "/api/account-presets/torqlyncars/")):
+            if url.startswith(("/api/blue-assets", "/blue-assets", "/api/account-presets/revlmp/")):
                 return self.json(404, {"error":"未找到此操作。"})
-            acct="revlmp"
+            acct=ACCOUNT
             route=f"/api/account-presets/{acct}/style-library"
-            if url in ("/api/red-assets","/api/blue-assets"):
-                jobs=self.server.red_assets if url=="/api/red-assets" else self.server.blue_assets
+            if url == "/api/red-assets":
+                jobs=self.server.red_assets
                 if self.headers.get_content_type() != "application/json":
                     raise ValueError("素材请求格式须为 JSON。")
                 return self.json(202,jobs.submit(json.loads(self.body(8192))))
@@ -839,7 +854,7 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     parser = argparse.ArgumentParser(description="本机汽车视频制作工作台")
     parser.add_argument("--port",type=int,default=DEFAULT_PORT)
-    base = Path(os.environ.get("PIPELINE_WORKSPACE") or Path.home()/"Documents"/"BlueHatWorkbench")
+    base = Path(os.environ.get("PIPELINE_WORKSPACE") or Path.home()/"Documents"/"RedHatWorkbench")
     parser.add_argument("--projects",type=Path,default=base)
     parser.add_argument("--open",action="store_true",help="启动后用默认浏览器打开")
     args = parser.parse_args()

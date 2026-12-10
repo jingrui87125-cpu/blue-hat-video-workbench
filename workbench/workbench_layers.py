@@ -31,7 +31,7 @@ def _face(path, size):
 
 
 def caption_text(text, case='upper'):
-    punctuation = '.,!?;:…“”"()[]' if case == 'source' else '.,!?;:“”"'
+    punctuation = '.,!;:…“”"()[]' if case == 'source' else '.,!?;:“”"'
     label = str(text).strip(punctuation) or str(text)
     return label if case == 'source' else label.upper()
 

@@ -1,0 +1,449 @@
+{
+  "version": 1,
+  "account": "torqlyncars",
+  "categories": [
+    {
+      "id": "seat_count",
+      "label": "整车剖视座位数",
+      "group": "红帽账号参考",
+      "kind": "image"
+    },
+    {
+      "id": "supercharged_engine",
+      "label": "机械增压发动机总成",
+      "group": "红帽账号参考",
+      "kind": "image"
+    },
+    {
+      "id": "seat_material",
+      "label": "座椅材质",
+      "group": "红帽账号参考",
+      "kind": "image"
+    },
+    {
+      "id": "panoramic_roof",
+      "label": "全景天窗与座舱",
+      "group": "红帽账号参考",
+      "kind": "image"
+    },
+    {
+      "id": "engine_parts_group",
+      "label": "发动机内部部件组",
+      "group": "红帽账号参考",
+      "kind": "image"
+    },
+    {
+      "id": "engine_bay",
+      "label": "开盖机舱",
+      "group": "红帽账号参考",
+      "kind": "image"
+    },
+    {
+      "id": "turbo_engine",
+      "label": "涡轮发动机总成",
+      "group": "红帽账号参考",
+      "kind": "image"
+    },
+    {
+      "id": "fuel_grade",
+      "label": "燃油类型图标",
+      "group": "红帽账号参考",
+      "kind": "image"
+    },
+    {
+      "id": "vehicle_front",
+      "label": "整车正面",
+      "group": "红帽账号参考",
+      "kind": "image"
+    },
+    {
+      "id": "vehicle_top",
+      "label": "车辆俯视",
+      "group": "红帽账号参考",
+      "kind": "image"
+    },
+    {
+      "id": "power_factory",
+      "label": "原厂额定马力标签",
+      "group": "红帽账号参考",
+      "kind": "image"
+    },
+    {
+      "id": "intercooler_loop",
+      "label": "中冷器与冷却回路",
+      "group": "红帽账号参考",
+      "kind": "image"
+    },
+    {
+      "id": "vehicle_hero",
+      "label": "整车前侧四十五度",
+      "group": "红帽账号参考",
+      "kind": "image"
+    },
+    {
+      "id": "ip_motion",
+      "label": "红帽人物动作",
+      "group": "动作与节奏",
+      "kind": "video"
+    },
+    {
+      "id": "episode_reference",
+      "label": "往期成片节奏",
+      "group": "动作与节奏",
+      "kind": "video"
+    },
+    {
+      "id": "track_motion",
+      "label": "赛道实景运动",
+      "group": "动作与节奏",
+      "kind": "video"
+    },
+    {
+      "id": "power_wheel",
+      "label": "轮上功率成绩卡（可补参考）",
+      "group": "红帽账号参考",
+      "kind": "image"
+    },
+    {
+      "id": "engine_config",
+      "label": "发动机组合铭牌",
+      "group": "规格与成绩",
+      "kind": "image"
+    },
+    {
+      "id": "engine_displacement",
+      "label": "缸体与总排量",
+      "group": "部件与原理",
+      "kind": "image"
+    },
+    {
+      "id": "drivetrain_layout",
+      "label": "驱动布局示意",
+      "group": "部件与原理",
+      "kind": "image"
+    },
+    {
+      "id": "ip_vehicle_motion",
+      "label": "红帽人物与车辆同场动作",
+      "group": "人物与动态",
+      "kind": "video"
+    },
+    {
+      "id": "ride_height_levels",
+      "label": "悬架高度档位",
+      "group": "部件与原理",
+      "kind": "image"
+    },
+    {
+      "id": "price_used",
+      "label": "二手车源价格吊牌",
+      "group": "二手车源价格",
+      "kind": "image"
+    },
+    {
+      "id": "vehicle_weight",
+      "label": "整车重量参考卡",
+      "group": "规格与成绩",
+      "kind": "image"
+    },
+    {
+      "id": "utility_scene",
+      "label": "日常用车情境",
+      "group": "实景与使用情境",
+      "kind": "image"
+    },
+    {
+      "id": "vehicle_side",
+      "label": "标准整车侧影",
+      "group": "整车与车身",
+      "kind": "image"
+    },
+    {
+      "id": "chassis_overview",
+      "label": "底盘与越野功能总览",
+      "group": "部件与原理",
+      "kind": "image"
+    },
+    {
+      "id": "factory_scene",
+      "label": "车辆与工厂语境",
+      "group": "实景与使用情境",
+      "kind": "image"
+    },
+    {
+      "id": "transfer_case",
+      "label": "分动箱部件",
+      "group": "部件与原理",
+      "kind": "image"
+    },
+    {
+      "id": "turbo_part",
+      "label": "单个涡轮增压器",
+      "group": "部件与原理",
+      "kind": "image"
+    },
+    {
+      "id": "manual_gearbox",
+      "label": "手动变速箱与挡位",
+      "group": "座舱与人机",
+      "kind": "image"
+    },
+    {
+      "id": "engine_long_block",
+      "label": "发动机长机",
+      "kind": "image",
+      "group": "第10期可补参考"
+    },
+    {
+      "id": "clutch_disc",
+      "label": "离合器摩擦盘",
+      "kind": "image",
+      "group": "第10期可补参考"
+    },
+    {
+      "id": "fuel_injection",
+      "label": "供油泵与喷油嘴",
+      "kind": "image",
+      "group": "第10期可补参考"
+    },
+    {
+      "id": "exhaust_downpipe",
+      "label": "排气前段",
+      "kind": "image",
+      "group": "第10期可补参考"
+    },
+    {
+      "id": "mileage",
+      "label": "车辆里程牌",
+      "kind": "image",
+      "group": "第10期可补参考"
+    },
+    {
+      "id": "traction_slip",
+      "label": "打滑原理示意",
+      "kind": "image",
+      "group": "第10期可补参考"
+    },
+    {
+      "id": "vehicle_rear",
+      "label": "整车后侧四十五度",
+      "kind": "image",
+      "group": "第10期可补参考"
+    }
+  ],
+  "entries": [
+    {
+      "id": "r01",
+      "name": "durango_three_row_cutaway_transparent.png",
+      "category_id": "seat_count",
+      "path": "images/r01.webp",
+      "kind": "image",
+      "meaning": "整车剖视座位数",
+      "style": "侧车身剖开，以连续三排座椅说明空间。",
+      "guidance": "新车型、实际排数与位置须对应。不要照搬 SUV 车身和座椅数。",
+      "source_sha256": "77a199170b8a6661d835d7b8fcbe24168aa56edf3d366c27eed18781322e6193",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "id": "r02",
+      "name": "Hennessey HPE1000 地獄貓超級增壓引擎.webp",
+      "category_id": "supercharged_engine",
+      "path": "images/r02.webp",
+      "kind": "image",
+      "meaning": "机械增压发动机总成",
+      "style": "发动机孤立陈列，上置机械增压器可见，进气管连接清楚。",
+      "guidance": "用当期总成与增压方式，不能把机械增压冒充涡轮。",
+      "source_sha256": "64dcfa079f5a124659fbd5877e981e8e6b829af7c753700ea076be535d49e3c3",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "id": "r03",
+      "name": "奢華米色真皮座艙人體藝術.webp",
+      "category_id": "seat_material",
+      "path": "images/r03.webp",
+      "kind": "image",
+      "meaning": "座椅材质",
+      "style": "自然车外光进入米色真皮座椅，近距离表现皮面纹理。",
+      "guidance": "换当期材质、配色；不能由此证明真皮等级。",
+      "source_sha256": "c0c610c1121d204d81ad956bdf58bcebf01da6c5fea728cfaf9817ebc862ae07",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "id": "r04",
+      "name": "奢華賓士全景天窗內裝.webp",
+      "category_id": "panoramic_roof",
+      "path": "images/r04.webp",
+      "kind": "image",
+      "meaning": "全景天窗与座舱",
+      "style": "从车内向上取景，露出车顶玻璃和车窗外自然光。",
+      "guidance": "当期有全景天窗时才使用；勿遗留奔驰座舱。",
+      "source_sha256": "471923ec1574238019ec8a050a66ca18249c6c66f7393d8bdab3a0f74a66f0a6",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "id": "r05",
+      "name": "引擎零件四象圖.webp",
+      "category_id": "engine_parts_group",
+      "path": "images/r05.webp",
+      "kind": "image",
+      "meaning": "发动机内部部件组",
+      "style": "透明底多件并列，连杆、凸轮轴、进气及附件按组留白。",
+      "guidance": "仅呈现当期已列出的零件；不得凭历史图声称已改装。",
+      "source_sha256": "7912a84e7201c303c5f7f2db747793b64a6b5a902d2218b9662d9068692742f9",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "r06",
+      "name": "掀蓋展示：銀色渦輪水平對臥引擎艙.webp",
+      "category_id": "engine_bay",
+      "path": "images/r06.webp",
+      "kind": "image",
+      "meaning": "开盖机舱",
+      "style": "掀起机盖，正面俯看在车内安装的完整发动机舱。",
+      "guidance": "保留当期横置或纵置与排布，不将水平对置沿用到 K24。",
+      "source_sha256": "0318b461f7af991f9c674984a1254b1d3912656e89c8adcc1936fae0b456de2a",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "id": "r07",
+      "name": "梅賽德斯 V12 雙渦輪引擎剖析圖.webp",
+      "category_id": "turbo_engine",
+      "path": "images/r07.webp",
+      "kind": "image",
+      "meaning": "涡轮发动机总成",
+      "style": "三分之四侧面完整总成，涡轮、线束和蓝色管路串起系统。",
+      "guidance": "涡轮数量、气缸、标识随本期改；旧 V12 不可作为本期 K24。",
+      "source_sha256": "3a21b7d9574ba288add95af638d5cb9d25ae189ffaeeb4aa7451d164c1c906cf",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "id": "r08",
+      "name": "綠色 E85 燃油槍與金色液滴.webp",
+      "category_id": "fuel_grade",
+      "path": "images/r08.webp",
+      "kind": "image",
+      "meaning": "燃油类型图标",
+      "style": "绿色燃油枪、金黄色液滴与 E85 标识，背景透明。",
+      "guidance": "仅在本期指定燃油时使用；燃料类型与文字随本期变更。",
+      "source_sha256": "9d2b6673fbafc4729ddcd69d96bff346dde2c22cd768c366352d77ca3c35a66d",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "r09",
+      "name": "藍色 Polestar 風格 Volvo 車頭特寫.webp",
+      "category_id": "vehicle_front",
+      "path": "images/r09.webp",
+      "kind": "image",
+      "meaning": "整车正面",
+      "style": "车辆平视居中正面，双侧大灯和中网完整可见。",
+      "guidance": "仅用取景；须换成当期车型、车标和漆色，不推断 Polestar 配置。",
+      "source_sha256": "87a79c64b9d8ceadf9fc390b901e9d361d05a598a9a3fd34d9407bd47dcf4f0c",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "id": "r10",
+      "name": "透明背景中的灰色 BMW SUV俯視圖.webp",
+      "category_id": "vehicle_top",
+      "path": "images/r10.webp",
+      "kind": "image",
+      "meaning": "车辆俯视",
+      "style": "直接俯视整车，顶面、轴距及轮位清晰。",
+      "guidance": "按当期车身绘制，不照搬历史 SUV。",
+      "source_sha256": "e51d042def248f872f26485af04c37601b0f54e7ce3457c3e90ebc6b49b77037",
+      "width": 1535,
+      "height": 1024
+    },
+    {
+      "id": "r11",
+      "name": "鍍鉻跑車徽章 367 PS STOCK.webp",
+      "category_id": "power_factory",
+      "path": "images/r11.webp",
+      "kind": "image",
+      "meaning": "原厂额定马力标签",
+      "style": "切角镀铬外框、碳纤维底、红蓝强调；主文 367 PS，次行 STOCK。",
+      "guidance": "只用于原厂功率，保留本期单位，禁止拿来表示改装轮上功率。",
+      "source_sha256": "70537319b8e45f073c5872b0b66821b016026c97018bfd736e870b5de573687b",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "id": "r12",
+      "name": "高細節藍光中冷器冷卻循環系統.webp",
+      "category_id": "intercooler_loop",
+      "path": "images/r12.webp",
+      "kind": "image",
+      "meaning": "中冷器与冷却回路",
+      "style": "独立系统图，蓝色管路连接储罐、冷排与泵。",
+      "guidance": "先核对本期是真实液冷回路或气路，接头、流向及数量要随之变化。",
+      "source_sha256": "150e3643dae3b8863876de3bde7311b08d5ae06ad82a61434843a6a7d8ec5ab8",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "r13",
+      "name": "黑色杜蘭戈 Hennessey HPE1000.png",
+      "category_id": "vehicle_hero",
+      "path": "images/r13.webp",
+      "kind": "image",
+      "meaning": "整车前侧四十五度",
+      "style": "透明底三分之四角度整车，低视角，两个轮胎与侧身完整。",
+      "guidance": "只借机位和构图，改为本期正确车身、车漆、标识、前脸与轮圈。",
+      "source_sha256": "f5596c096ebf8ee4ae26e14e33239c10bd013b88dad3439ee2b27ae7e4698c0c",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "id": "r14",
+      "name": "人物动作.mp4",
+      "category_id": "ip_motion",
+      "path": "images/r14.webp",
+      "kind": "video",
+      "meaning": "红帽人物动作",
+      "style": "视频代表帧供人工对照镜头与动作。",
+      "guidance": "不参加静态图抽选；不推断本期车型或测试成绩。",
+      "source_sha256": "23f8deefe8273a544cd18dea3ce9d8b00a7244126bcecb59c1f5dcd8a325b202"
+    },
+    {
+      "id": "r15",
+      "name": "人物动作1.mp4",
+      "category_id": "ip_motion",
+      "path": "images/r15.webp",
+      "kind": "video",
+      "meaning": "红帽人物动作",
+      "style": "视频代表帧供人工对照镜头与动作。",
+      "guidance": "不参加静态图抽选；不推断本期车型或测试成绩。",
+      "source_sha256": "be8bb954199ad5527364a3f3796df4b5d3a333bb30bd5d605064b88bbb389f73"
+    },
+    {
+      "id": "r16",
+      "name": "261203-第9期-奔驰Mercedes-Benz S600｜豪华旗舰.mp4",
+      "category_id": "episode_reference",
+      "path": "images/r16.webp",
+      "kind": "video",
+      "meaning": "往期成片节奏",
+      "style": "视频代表帧供人工对照镜头与动作。",
+      "guidance": "不参加静态图抽选；不推断本期车型或测试成绩。",
+      "source_sha256": "756b9bfcf28a580c92f54f2532c91ecc520a054a8ce9f12dae0e5b48acb389c8"
+    },
+    {
+      "id": "r17",
+      "name": "jimeng-2026-11-24-7958-车辆在赛道上高速行驶，车辆大小画面占比保持参考图中的比例，商业大片，高清，动画自....mp4",
+      "category_id": "track_motion",
+      "path": "images/r17.webp",
+      "kind": "video",
+      "meaning": "赛道实景运动",
+      "style": "视频代表帧供人工对照镜头与动作。",
+      "guidance": "不参加静态图抽选；不推断本期车型或测试成绩。",
+      "source_sha256": "625b37d8207dd4b8f19a16f9145058fb8b620bd31f01ce5a88ccce275681a9b9"
+    }
+  ]
+}

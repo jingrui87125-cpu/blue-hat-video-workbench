@@ -317,7 +317,7 @@ def opening_assets(cue, path, asset_dir, cache, scene, *, frames, badge_until):
     rect = [0, ACTION[1] - 1, 1080, 850 - (ACTION[1] - 1)]
     car_y = car_top - rect[1]
     cache.mkdir(parents=True, exist_ok=True)
-    key = hashlib.sha256(b'single-car-opening-guides-2026-v1')
+    key = hashlib.sha256(b'single-car-opening-guides-2026-v2')
     key.update(bytes([VEHICLE_ALPHA_FLOOR]))
     for p in (car_path, emblem_path):
         if p:
@@ -327,7 +327,7 @@ def opening_assets(cue, path, asset_dir, cache, scene, *, frames, badge_until):
     save_brand_layers(target,car,(car_x,car_y),badge,(badge_xy[0],badge_xy[1]-rect[1]) if badge is not None else None)
     if target.is_file():
         return target, rect
-    fade = min(9, badge_until // 3) if badge_until < frames else 0
+    fade = min(9, badge_until // 3) if badge_until < frames and not cue.get('torqlyn_power_hook') else 0
     shine_start = min(81, badge_until // 2)
     shine = badge is not None and badge_until >= 48
     if shine:

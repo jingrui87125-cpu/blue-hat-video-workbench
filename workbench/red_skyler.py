@@ -1,7 +1,6 @@
 """Torqlyncars voice policy. No default voice, anonymous upload or OS TTS."""
 import base64
 import hashlib
-from importlib.util import find_spec
 import json
 import os
 from pathlib import Path
@@ -16,10 +15,12 @@ from align_words import exact_timestamps, tokens
 from file_lock import file_lock
 
 VOICE_ID = 'MeDfWn0QGAwSljXBLc2G'
-MODEL_ID = 'eleven_multilingual_v2'
+MODEL_ID = 'eleven_v3'
+DIRECTION = '[enthusiastic]'
+VOICE_SETTINGS = {'stability': .5, 'similarity_boost': .78, 'use_speaker_boost': False}
 ENDPOINT = f'https://api.elevenlabs.io/v1/text-to-speech/{VOICE_ID}/with-timestamps?output_format=mp3_44100_128'
 APP = Path(__file__).resolve().parent
-AUTH_HINT = '红帽固定使用 ElevenLabs Skyler。请在本机完成官方 CLI 的 onboard init 授权，或在项目 .env 中配置有 Text to Speech 权限的 ELEVENLABS_API_KEY。'
+AUTH_HINT = '红帽固定使用 ElevenLabs Skyler。请从 Windows 开始菜单打开「配置红帽制作密钥」，填写有 Text to Speech 权限的 ElevenLabs 密钥。'
 
 def script_text(script):
     return ' '.join(' '.join(s['narration'].split()) for s in script['scenes']).strip()
@@ -35,6 +36,9 @@ def key_from_project():
             if m:
                 value=m[1].strip().strip('"\'')
                 if value:return value
+    if os.name == 'nt':
+        from windows_credentials import read_key
+        return read_key('elevenlabs').strip()
     return ''
 
 def cli_path():
@@ -58,7 +62,7 @@ def provider():
     key=key_from_project()
     # Standalone Windows trial kits made before this SDK still support the same
     # official API via stdlib. Never substitute the identity or voice model.
-    if key:return ('sdk' if find_spec('elevenlabs') else 'api',key)
+    if key:return ('api',key)
     exe=cli_path()
     if cli_ready(exe):return ('cli',exe)
     raise RuntimeError(AUTH_HINT)
@@ -67,20 +71,10 @@ class Rejected(RuntimeError):pass
 
 def request_audio(auth,text):
     mode,value=auth
-    if mode=='sdk':
-        from elevenlabs import ElevenLabs
-        from elevenlabs.core.api_error import ApiError
-        client=ElevenLabs(base_url='https://api.elevenlabs.io',api_key=value,timeout=180,follow_redirects=False)
-        try:
-            result=client.text_to_speech.with_raw_response.convert_with_timestamps(voice_id=VOICE_ID,text=text,
-                model_id=MODEL_ID,output_format='mp3_44100_128',request_options={'max_retries':0})
-            return result.data.model_dump(by_alias=True),result.headers.get('request-id','')
-        except ApiError as e:
-            if e.status_code and 400<=e.status_code<500:
-                raise Rejected(f'ElevenLabs 拒绝 Skyler 请求（HTTP {e.status_code}）。请检查音色权限和额度。') from None
-            raise RuntimeError('ElevenLabs SDK 请求未确认，请核实历史记录。') from None
+    directed = f'{DIRECTION} {text}'
     if mode=='api':
-        body=json.dumps({'text':text,'model_id':MODEL_ID}).encode()
+        body=json.dumps({'text':directed,'model_id':MODEL_ID,'language_code':'en',
+                         'seed':9427,'voice_settings':VOICE_SETTINGS}).encode()
         req=Request(ENDPOINT,method='POST',data=body,headers={'xi-api-key':value,'Content-Type':'application/json','Accept':'application/json'})
         try:
             with build_opener(NoRedirect()).open(req,timeout=180) as response:
@@ -96,7 +90,7 @@ def request_audio(auth,text):
                 raise Rejected(f'ElevenLabs 拒绝 Skyler 请求（HTTP {e.code}{detail}）。请检查登录、音色权限与额度。') from None
             raise RuntimeError(f'ElevenLabs 服务出错（HTTP {e.code}）；请先核对历史记录。') from None
         except URLError:raise RuntimeError('ElevenLabs 连接中断，需核实任务状态。') from None
-    r=subprocess.run([value,'text-to-speech','convert_with_timestamps','--voice-id',VOICE_ID,'--text',text,'--model-id',MODEL_ID,'--output-format','mp3_44100_128','--format','json'],capture_output=True,timeout=190)
+    r=subprocess.run([value,'text-to-speech','convert_with_timestamps','--voice-id',VOICE_ID,'--text',directed,'--model-id',MODEL_ID,'--output-format','mp3_44100_128','--format','json'],capture_output=True,timeout=190)
     if r.returncode:
         try:
             code=int(json.loads(r.stderr or r.stdout).get('error',{}).get('code',0))
@@ -117,7 +111,7 @@ def sha(buf):return hashlib.sha256(buf).hexdigest()
 def shared_cache():
     """A single Skyler submission for the same English script across local renders."""
     base=Path(os.environ.get('LOCALAPPDATA') or Path.home()/'.cache')
-    return base/'SocialVideoWorkbenchTeam'/'voice-cache'/'torqlyncars'
+    return base/'RedHatWorkbench'/'voice-cache'/'torqlyncars'
 
 def project_voice(script,project):
     root=Path(project)/'production'/'媒体'/'Skyler'
@@ -130,6 +124,31 @@ def project_voice(script,project):
         for src in (audio,marks,audio.parent/'skyler-receipt.json'):
             dump(dest/src.name,src.read_bytes())
     return synthesize(script,root)
+
+def verified_marks(script, response):
+    # The provider may include the non-spoken delivery instruction in its raw
+    # character alignment. Retain audio offsets and discard only that prefix.
+    marks = {}
+    for key in ('alignment', 'normalized_alignment'):
+        row = response.get(key)
+        if not row:
+            continue
+        characters = row.get('characters', [])
+        begin = row.get('character_start_times_seconds', [])
+        end = row.get('character_end_times_seconds', [])
+        if len(characters) != len(begin) or len(characters) != len(end):
+            continue
+        offset = 0
+        while offset < len(characters) and len(''.join(characters[:offset])) < len(DIRECTION):
+            offset += 1
+        if ''.join(characters[:offset]) != DIRECTION:
+            offset = 0
+        marks[key] = dict(characters=characters[offset:],
+                          character_start_times_seconds=begin[offset:],
+                          character_end_times_seconds=end[offset:])
+    if not exact_timestamps(tokens(script), marks):
+        raise RuntimeError('Skyler 逐词时码与完整英文原稿不符，已保留官方响应，不会重复提交。')
+    return marks
 
 def synthesize(script,cache_root):
     text=script_text(script)

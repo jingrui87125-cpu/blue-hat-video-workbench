@@ -1,5 +1,6 @@
 """Export a workbench-owned Shotcut timeline as a portable, layered Jianying draft."""
 import bisect
+from copy import deepcopy
 import hashlib
 import json
 import math
@@ -19,6 +20,10 @@ TOKEN = "__WORKBENCH_DRAFT_ROOT__"
 PICTURES = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
 MEDIA = PICTURES | {".wav", ".aac", ".m4a", ".mp3", ".flac", ".ogg", ".mp4", ".mov", ".mkv", ".webm", ".avi", ".m4v"}
 PROPS = ("KFTypePositionX", "KFTypePositionY", "KFTypeScaleX", "KFTypeScaleY", "KFTypeAlpha")
+TITLE_FONT = HERE.parent/"type/POPPINS-BLACKITALIC.TTF"
+TITLE_TRACK = "花字（可编辑文字）"
+TITLE_SOURCE_TRACK = "参数与花字"
+TITLE_PAL = {"B": ("#77BFFF","#FFDC50"), "C": ("#FFC890","#FF886A")}
 
 
 def uid():
@@ -162,6 +167,102 @@ def text_material(word,size,font=None):
             "letter_spacing":0.,"line_spacing":.02,"typesetting":0,"force_apply_line_max_width":False}
 
 
+def editable_title(root, properties):
+    """Only promote explicit text artwork. Result cards keep their original design."""
+    explicit = properties.get("workbench:jianying-text")
+    if explicit:
+        try:
+            data = json.loads(explicit)
+            lines, colors = data["lines"], data["colors"]
+            if (not isinstance(lines,list) or not lines or not isinstance(colors,list) or len(lines)!=len(colors)
+                    or any(not isinstance(line,str) or not line.strip() for line in lines)
+                    or any(not isinstance(c,str) or not re.fullmatch("#[0-9a-fA-F]{6}", c) for c in colors)):
+                raise ValueError
+            box = data.get("rect")
+            if box is not None and (not isinstance(box,list) or len(box)!=4 or
+                    any(not isinstance(v,(int,float)) or not math.isfinite(v) for v in box) or min(box[2:])<=0):
+                raise ValueError
+        except (KeyError,TypeError,ValueError) as exc:
+            raise ValueError("可编辑花字缺少正文、颜色或位置") from exc
+        return lines, colors, box
+    style, separator, label = properties.get("shotcut:caption","").partition("·")
+    style, label = style.strip(), label.strip()
+    if not separator or style not in TITLE_PAL or not label:
+        return None
+    for value in dict.fromkeys((properties.get("resource"), properties.get("series:source"))):
+        if not value:
+            continue
+        resource=(root/value).resolve()
+        sidecar=resource.with_suffix(".json")
+        if (not sidecar.is_relative_to(root) or not sidecar.is_file()
+                or sidecar.resolve()!=sidecar or sidecar.stat().st_size>64_000):
+            continue
+        try:
+            data=json.loads(sidecar.read_text(encoding="utf-8-sig"))
+        except (OSError,ValueError):
+            continue
+        if not isinstance(data,dict) or data.get("text")!=label or data.get("style")!=style:
+            continue
+        lines=data.get("lines")
+        if (data.get("metal") or data.get("sweep_frames") or not isinstance(lines,list) or not lines
+                or any(not isinstance(line,str) or not line.strip() for line in lines)):
+            return None
+        first, last = TITLE_PAL[style]
+        colors = [first if i==0 and len(lines)>1 else last for i in range(len(lines))]
+        return lines, colors, None
+    return None
+
+
+def title_placement(node, first, last, width, height, box):
+    if box is None:
+        effect = next((f for f in reversed(node.findall("filter"))
+                       if f.findtext("property[@name='transition.rect']")), None)
+        if effect is None:
+            return (width*.07, height*.07, width*.86, height*.09)
+        points = {}
+        origin = int(effect.get("in",0))
+        for item in effect.findtext("property[@name='transition.rect']").split(";"):
+            frame, key, values = item.partition("=")
+            points[origin + (int(frame) if key else 0)] = tuple(map(float,(values if key else frame).split()[:4]))
+        x,y,w,h = at(points,max(first,last))
+        if min(w,h)<=0 or not all(math.isfinite(v) for v in (x,y,w,h)):
+            raise ValueError("可编辑花字的版面尺寸无效")
+        # The rendered title source already includes a small transparent inset.
+        box = (x+w*.02,y+h*.035,w*.96,h*.93)
+    return box
+
+
+def title_material(title, node, first, last, width, height):
+    from PIL import ImageFont
+    lines, colors, box = title
+    x,y,w,h = title_placement(node,first,last,width,height,box)
+    face = ImageFont.truetype(str(TITLE_FONT),110)
+    ink = [face.getbbox(line,stroke_width=8) for line in lines]
+    max_width = max(r-l for l,_,r,_ in ink)
+    # Match both the settled width and the amount of vertical space in the approved composition.
+    ink_height = max(b-t for _,t,_,b in ink) + 104*(len(lines)-1)
+    size = min(w/max(1,max_width),h/max(1,ink_height))*110/6.6*1920/height
+    text = "\n".join(lines)
+    material = text_material(text,min(100.,max(1.,size)),TITLE_FONT)
+    payload = json.loads(material["content"])
+    style = payload["styles"][0]
+    style["strokes"][0]["content"]["solid"]["color"] = [21/255,18/255,26/255]
+    style["strokes"][0]["width"] = .12
+    start = 0
+    styles = []
+    for i,(line,c) in enumerate(zip(lines,colors,strict=True)):
+        end = start + len(line.encode("utf-16-le"))//2 + int(i<len(lines)-1)
+        row = deepcopy(style)
+        row["range"] = [start,end]
+        row["fill"]["content"]["solid"]["color"] = [int(c[k:k+2],16)/255 for k in (1,3,5)]
+        styles.append(row)
+        start=end
+    payload["styles"]=styles
+    material["content"]=json.dumps(payload,ensure_ascii=False)
+    material["line_spacing"]=0.
+    return material, clip(((2*x+w)/width-1,1-(2*y+h)/height,1,1,1))
+
+
 def export_font(project):
     """Only known redistributable builds, even if the uploaded file has the same name."""
     regular=HERE.parent/"template/RobotoCondensed-Black.ttf"
@@ -210,7 +311,7 @@ def register_media(draft,meta,source_info,stamp):
             {"type":2,"value":[]}]}
 
 
-def build(mlt,font=None,*,include_virtual=False):
+def build(mlt,font=None,*,include_virtual=False,red_titles=False):
     root=ET.parse(mlt).getroot()
     profile=root.find("profile")
     tractor=root.find("tractor")
@@ -232,8 +333,7 @@ def build(mlt,font=None,*,include_virtual=False):
     files={}
     cached={}
     source_info={}
-    warnings={"花字以原动画素材保留，可移动、替换和裁切；其内部字形未拆成文字。",
-              "逐词字幕是可编辑文字，字号、字体和描边应与原成片目测核对。"}
+    warnings={"逐词字幕是可编辑文字，字号、字体和描边应与原成片目测核对。"}
     if font:
         warnings.add("已随包提供原字幕字体 "+font.stem+"。使用前请先绑定本机路径。")
     else:
@@ -241,7 +341,10 @@ def build(mlt,font=None,*,include_virtual=False):
     crop={f"{edge}_{axis}":float(val) for edge,xy in
           [("upper_left",(0,0)),("upper_right",(1,0)),("lower_left",(0,1)),("lower_right",(1,1))]
           for axis,val in zip("xy",xy)}
+    extra_tracks=0
+    has_titles=False
     for order,te in enumerate(tractor.findall("track")):
+        order+=extra_tracks
         pl=nodes.get(te.get("producer"))
         if pl is None or pl.tag!="playlist":
             raise ValueError("时间线出现尚不支持的嵌套轨道")
@@ -250,6 +353,7 @@ def build(mlt,font=None,*,include_virtual=False):
         label=props(pl).get("shotcut:name",pl.get("id"))
         kind="text" if "字幕" in label else "audio" if te.get("hide")=="video" else "video"
         track={"attribute":0,"flag":0,"id":uid(),"is_default_name":False,"name":label,"segments":[],"type":kind}
+        title_track={**track,"id":uid(),"name":TITLE_TRACK,"segments":[],"type":"text"}
         pos=0
         for e in pl:
             if e.tag=="blank":
@@ -267,6 +371,15 @@ def build(mlt,font=None,*,include_virtual=False):
                  "render_index":order*100,"track_attribute":0,"visible":True,"speed":1.,"reverse":False,
                  "volume":1. if kind=="audio" else 0.,"last_nonzero_volume":1.,"extra_material_refs":[],
                  "keyframe_refs":[],"common_keyframes":[],"enable_adjust":True,"enable_lut":True}
+            title=editable_title(mlt.parent,p) if red_titles and kind=="video" and label==TITLE_SOURCE_TRACK else None
+            if title:
+                m, placement=title_material(title,n,first,last,w,h)
+                mats["texts"].append(m)
+                seg.update(clip=placement, source_timerange=None,material_id=m["id"],
+                           track_render_index=order+1,render_index=(order+1)*100)
+                title_track["segments"].append(seg)
+                pos=end
+                continue
             if kind=="text":
                 word=p.get("shotcut:detail") or p.get("shotcut:caption") or ""
                 filters=[props(f) for f in n.findall("filter")]
@@ -330,7 +443,17 @@ def build(mlt,font=None,*,include_virtual=False):
             seg["material_id"]=m["id"]
             track["segments"].append(seg);pos=end
         if track["segments"]:
+            if title_track["segments"]:
+                track["name"]="参数卡片（可独立替换）"
             d["tracks"].append(track)
+        if title_track["segments"]:
+            d["tracks"].append(title_track)
+            has_titles=True
+            extra_tracks+=1
+    if has_titles:
+        warnings.add("花字轨可修改文字、字体、颜色及位置。金属徽章和参数卡保留在可单独替换的素材轨。")
+    else:
+        warnings.add("花字以原动画素材保留，可移动、替换和裁切；其内部字形未拆成文字。")
     if not any(t["type"]=="video" for t in d["tracks"]):
         raise ValueError("没有可以交给剪映的画面轨")
     meta=json.loads((HERE/"draft_meta_info.json").read_bytes())
@@ -387,7 +510,10 @@ def export_project(project: Path, destination_zip: Path) -> Path:
     project=Path(project).resolve(strict=True)
     mlt=selected_timeline(project)
     font=export_font(project)
-    draft,meta,files,warnings,virtual=build(mlt,font,include_virtual=True)
+    manifest=project/"manifest.json"
+    red_titles=(manifest.is_file() and manifest.resolve()==manifest and
+                json.loads(manifest.read_text(encoding="utf-8-sig")).get("account_preset")=="torqlyncars")
+    draft,meta,files,warnings,virtual=build(mlt,font,include_virtual=True,red_titles=red_titles)
     dst=Path(destination_zip)
     if dst.suffix.lower() != ".zip":
         raise ValueError("剪映导出目标必须是 ZIP 文件")
@@ -401,6 +527,9 @@ def export_project(project: Path, destination_zip: Path) -> Path:
             if font:
                 z.write(font,folder+"Fonts/"+font.name)
                 z.write(HERE.parent.parent/"licenses/Apache-2.0.txt",folder+"licenses/Roboto-Apache-2.0.txt")
+            if any(t["type"]=="text" and t["name"]==TITLE_TRACK for t in draft["tracks"]):
+                z.write(TITLE_FONT,folder+"Fonts/"+TITLE_FONT.name)
+                z.write(HERE.parent.parent/"licenses/OFL-1.1.txt",folder+"licenses/Poppins-OFL-1.1.txt")
             for file,value in [("draft_content.json",draft),("draft_meta_info.json",meta),("draft_virtual_store.json",virtual)]:
                 z.writestr(folder+file,json.dumps(value,ensure_ascii=False,separators=(",",":")),compress_type=zipfile.ZIP_DEFLATED)
             z.write(HERE/"bind-media.cmd",folder+"bind-media.cmd")

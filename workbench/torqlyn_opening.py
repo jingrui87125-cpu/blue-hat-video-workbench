@@ -16,14 +16,19 @@ def power_hook(scene, account):
     m=re.fullmatch(r'\s*([\d,]+(?:\.\d+)?\+?)\s+WHP\s*',scene['titles'][0],re.I)
     return m[1] if m else None
 
-def badge_start(cue, words, fallback=0):
-    """An explicit first-shot cue may reveal its badge on a literal spoken word."""
-    target=cue.get('opening_badge_on_word')
-    if not target:return fallback
-    key=lambda value:''.join(c for c in str(value).casefold() if c.isalnum())
-    matches=[w for w in words if key(w.get('word',w.get('spoken','')))==key(target)]
+def badge_start(cue, words, fallback=0, *, value=None):
+    """Synchronize the authored wheel-power figure with the audible number."""
+    explicit=cue.get('opening_badge_on_word')
+    target=explicit or value
+    if not target:
+        return fallback
+    def key(value):
+        return re.sub(r'[^\w.]','',str(value).casefold().strip().strip('.'))
+    matches=[w for w in words if any(key(w.get(name,''))==key(target) for name in ('word','spoken','text'))]
     if len(matches)!=1:
-        raise ValueError(f'片头成绩亮起词必须在本镜唯一出现：{target}')
+        if explicit:
+            raise ValueError(f'片头成绩亮起词必须在本镜唯一出现：{target}')
+        return fallback
     return max(fallback,math.ceil(float(matches[0]['start'])*30-1e-7))
 def badge(value,folder):
     from red_dyno import render_badge

@@ -21,15 +21,21 @@ def build(destination, cache):
         raise FileNotFoundError("Windows x64 .NET Framework compiler is required")
     with tempfile.TemporaryDirectory(dir=destination.parent) as staging:
         stage = Path(staging)
-        exe = stage / "BlueHat-Workbench-Win64-Setup.exe"
-        subprocess.run([str(compiler), "/nologo", "/optimize+", "/platform:x64", "/target:exe", "/utf8output",
+        exe = stage / "RedHat-Workbench-Win64-Setup.exe"
+        subprocess.run([str(compiler), "/nologo", "/optimize+", "/platform:x64", "/target:exe", "/utf8output", "/codepage:65001",
                         "/reference:System.IO.Compression.dll", "/reference:System.IO.Compression.FileSystem.dll",
                         "/reference:Microsoft.CSharp.dll", "/out:" + str(exe), str(PACK/"Setup.cs")], check=True)
         source_files = sorted((ROOT/"workbench").rglob("*"))
         excluded_dirs = {"__pycache__", ".venv", ".git", ".pytest_cache"}
+        blue_assets = (ROOT/"workbench/assets/account_presets/revlmp", ROOT/"workbench/assets/blue_style_refs")
+        blue_examples = {"蓝帽离线首帧.csv", "原厂额定功率.webp"}
         with zipfile.ZipFile(exe, "a", compression=zipfile.ZIP_DEFLATED, compresslevel=4) as output:
             for f in source_files:
                 if not f.is_file() or set(f.parts)&excluded_dirs or f.name.startswith(".") or f.suffix.lower() in (".pyc",".pyo"):
+                    continue
+                if any(f.is_relative_to(folder) for folder in blue_assets):
+                    continue
+                if f.parent == ROOT/"workbench/examples" and f.name in blue_examples:
                     continue
                 output.write(f, f.relative_to(ROOT).as_posix())
             for f in [PACK/"launch.py",PACK/"dependencies.json",PACK/"provision.py",ROOT/"LICENSE"]:
@@ -51,6 +57,6 @@ def build(destination, cache):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--cache", type=Path, default=Path.home()/".cache/bluehat-build")
+    parser.add_argument("--cache", type=Path, default=Path.home()/".cache/redhat-workbench-build")
     args = parser.parse_args()
     build(args.out, args.cache)
